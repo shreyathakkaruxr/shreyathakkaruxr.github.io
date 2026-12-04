@@ -56,6 +56,7 @@ nav a:hover{color:var(--ink)}
 nav .links{display:flex;gap:20px}
 @media(max-width:480px){nav{flex-wrap:wrap;gap:8px 16px}nav .links{gap:16px}}
 nav [aria-current]{color:var(--ink)}
+nav{position:sticky;top:0;z-index:50}nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);z-index:-1;pointer-events:none}nav::after{content:"";position:absolute;top:100%;height:18px;left:calc(50% - 50vw);right:calc(50% - 50vw);background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,0));pointer-events:none}html{scroll-padding-top:72px}
 .display{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:600}
 
 header.top{padding:56px 0 64px}
@@ -162,7 +163,7 @@ header.top .lede{margin:0;max-width:none}
 .meta dd{margin:0;font-size:17px;line-height:1.4}
 :root{color-scheme:light only}
 .lay{display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px;border-top:1px solid var(--hair)}
-.toc{position:sticky;top:24px;align-self:start;padding-top:44px}
+.toc{position:sticky;top:64px;align-self:start;padding-top:44px}
 .toc .tl{display:flex;flex-direction:column;text-align:left}
 .toc a{position:relative;display:block;padding:5px 0 5px 16px;font-size:14px;line-height:1.3;color:#a1a1a6;text-decoration:none;transition:color .2s}
 .toc a.tsub{padding-left:30px;font-size:13px}
@@ -172,7 +173,7 @@ header.top .lede{margin:0;max-width:none}
 .toc a.tsub.on{color:var(--accent);color:color-mix(in srgb,var(--accent) 72%,#fff)}.toc a.tsub.on::before{display:none}
 .lmain .ap{grid-template-columns:minmax(0,1fr);gap:16px}
 .lmain .ap:first-child{border-top:0}
-.lmain .ap,.lmain .disc{scroll-margin-top:24px}
+.lmain .ap,.lmain .disc{scroll-margin-top:84px}
 @media(max-width:999px){.lay{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.lmain .ap:first-child{border-top:0}}
 
 footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#3a3a3c;display:inline-block;transform:rotate(-1deg);filter:url(#pencil);margin-top:4px}
