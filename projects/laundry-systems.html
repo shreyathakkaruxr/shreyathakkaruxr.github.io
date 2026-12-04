@@ -344,6 +344,7 @@ footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#
 .arw-anim.in path.hd{animation-duration:.7s;animation-delay:1.5s}
 }
 @media(max-width:720px){.callout text,.mlabel i{font-size:15px!important}.callout text.cm{transform:translateX(-6px)}}
+.fgrid{max-width:1180px;margin:0 auto 40px;padding:24px 32px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;position:relative}.fgrid::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--hair)}.fgrid dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8e8e93;margin:0 0 4px}.fgrid dd{margin:0;color:var(--ink);font-size:13px}.fgrid a{color:var(--ink)}.fgrid a:hover{color:var(--muted)}@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr;row-gap:20px;padding:24px 16px 0}.fgrid::before{left:16px;right:16px}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -574,7 +575,7 @@ footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#
 </main>
 
 <footer>
-  <p><a href="../#work">Work</a> · <a href="../#indep">Independent research</a> · <a href="../about.html">About</a> · <a href="https://github.com/shreyathakkaruxr" target="_blank" rel="noopener">GitHub</a></p>
+  <dl class="fgrid"><div><dt>© <span class="yr">2026</span></dt><dd>Shreya Thakkar</dd></div><div><dt>Based in</dt><dd>Sunnyvale, CA</dd></div><div><dt>Local time</dt><dd class="lt">PT</dd></div><div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/shreya-thakkar1510" target="_blank" rel="noopener">LinkedIn</a></dd></div></dl>
   <p class="sig"><span>Powered by caffeine and curiosity</span></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></svg>
 </footer>
 
@@ -652,5 +653,6 @@ els.forEach(el=>{el.querySelectorAll('path').forEach(p=>{let L=0;try{L=p.getTota
 el.classList.add('arw-anim');const t=box(el);if(!map.has(t)){map.set(t,[]);io.observe(t)}map.get(t).push(el)});})();
 </script>
 <script src="../hscroll.js" defer></script>
+<script>(()=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});const t=()=>document.querySelectorAll(".lt").forEach(e=>e.textContent=f.format(new Date())+" PT");t();setInterval(t,30000);document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())})()</script>
 </body>
 </html>
