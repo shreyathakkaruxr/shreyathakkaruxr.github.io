@@ -185,6 +185,57 @@ header .hero{flex:1;min-width:0}header .intro{position:relative;padding-bottom:7
 }
 
 .fgrid{max-width:1180px;margin:0 auto 40px;padding:24px 32px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;position:relative}.fgrid::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--hair)}.fgrid dt{font-size:13px;font-weight:400;color:var(--muted);margin:0 0 4px}.fgrid dd{margin:0;color:var(--ink);font-size:15px}.fgrid a{color:var(--ink);text-decoration:none}.fgrid a:hover{color:var(--muted)}@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr;row-gap:20px;padding:24px 16px 0}.fgrid::before{left:16px;right:16px}}
+
+/* Magazine layout: cropped images, stories sized by weight, hairline rules between them */
+:root{--head:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
+.nb{white-space:nowrap}
+header{position:relative}
+.toc{display:none}
+@media(min-width:1140px){
+  .toc{display:block;position:absolute;right:0;top:92px;width:356px}
+  .toc h2{margin:0 0 8px;font-size:13px;font-weight:400;color:var(--muted)}
+  .toc ul{list-style:none;margin:0;padding:0}
+  .toc a{display:block;padding:7px 0;border-top:1px solid var(--hair);font-family:var(--head);font-size:15px;font-weight:500;line-height:1.45;text-decoration:none}
+  .toc a:hover{color:var(--muted)}
+}
+.selw{font-family:var(--head);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
+.selw span{display:block;margin-top:4px;color:var(--muted);font-size:15px;font-weight:400;line-height:1.45;letter-spacing:-.01em}
+section#work{padding-top:32px}
+section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
+.story{display:block;text-decoration:none;color:var(--ink);scroll-margin-top:88px}
+.story img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.story h3{margin:0 0 8px;font-family:var(--head);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.story p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;max-width:44ch;text-wrap:pretty}
+.story .kind{margin:0 0 8px;font-size:13px}
+.story .tx{padding-top:16px}
+.story .meta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--muted)}
+.story .meta.talk{padding:4px 10px;border-radius:8px;background:#fdf7f6;color:#8a4f4a}
+.story:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.spread,.well,.pair{display:grid;gap:40px 24px}
+.stack{display:grid;gap:40px}
+.well{margin-top:40px}
+.lead h3{font-size:24px;line-height:1.15;letter-spacing:-.025em}
+.lead .tx p:last-child{font-size:15px}
+.feature h3{font-size:21px}
+@media(min-width:720px){
+  .pair{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .pair>:first-child{grid-column:span 7}.pair>:last-child{grid-column:span 5}
+  .well{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;padding-top:32px;border-top:1px solid var(--hair)}
+  .stack{grid-column:span 2;align-content:space-between;gap:24px}
+  .stack .story{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .stack .story+.story{border-top:1px solid var(--hair);padding-top:24px}
+  .stack .tx{padding-top:0}
+
+  .stack .story img{aspect-ratio:2/1}
+  #cleaning img{aspect-ratio:4/3;object-position:50% 70%}
+  .pair img{aspect-ratio:auto;height:clamp(155px,21.5vw,250px)}
+  #learning img{object-position:50% 78%}
+}
+@media(min-width:1000px){
+  .lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
+  .lead img{grid-column:span 8;aspect-ratio:2.4;object-position:50% 62%}.lead .tx{grid-column:span 4;padding:0}
+  .lead h3{font-size:26px;line-height:1.15;letter-spacing:-.025em;margin-bottom:8px}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -200,60 +251,76 @@ header .hero{flex:1;min-width:0}header .intro{position:relative;padding-bottom:7
   <header>
     <div class="hero"><div class="intro"><svg class="marrow" aria-hidden="true"><path class="ms" fill="none" pathLength="1"/><path class="mh" fill="none" pathLength="1"/></svg><h1 class="hname">Hi, I’m Shreya, a senior UX <span class="role">researcher</span> and strategist.</h1>
     <p class="lede l2">I lead research that helps teams turn <b class="em">complex human <span class="anc">behavior</span><span class="note" aria-hidden="true"><span class="nt">habits, workarounds,<br>and the meaning behind them</span><svg viewBox="0 0 34 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M24 4C12 6 6 16 8 32"/><path pathLength="1" d="M3 27l5 6 5-6"/></svg></span></b><br class="mbr"> into confident product decisions across physical and digital experiences.</p></div></div>
+    <div class="toc" role="navigation" aria-label="Projects on this page"><h2>In this portfolio</h2><ul>
+      <li><a href="#laundry">Shaping next-gen connected laundry</a></li>
+      <li><a href="#cleaning">Designing for health-driven cleaning</a></li>
+      <li><a href="#aiuxr">Scaling AI in UX research</a></li>
+      <li><a href="#impact">Making research impact visible</a></li>
+      <li><a href="#learning">Learning with AI in 2045</a></li>
+      <li><a href="#trust">Calibrating trust in AI</a></li>
+    </ul></div>
   </header>
 
   <section id="work" aria-label="Selected work">
-    <h2 class="selw">Selected work</h2>
-    <h3 class="org">Electrolux Group <span>· 2023–2026</span></h3>
-    <div class="work">
-      <a class="card" href="projects/home-cleaning.html">
-        <span class="thumb thumb-photo thumb-robot"><img src="images/work-robot-vacuum.jpg?v=1" alt="Robot vacuum cleaning crumbs from a wooden floor" loading="lazy"></span>
-        <div class="body">
-          <p class="eb">Generative research</p><h3><span class="t">Designing for health-driven cleaning</span></h3>
-          <p>In-home studies that guided product priorities across the cleaning range.</p>
-        </div>
-      </a>
-      <a class="card" href="projects/ai-x-uxr.html">
-        <span class="thumb thumb-photo thumb-fit thumb-aiux"><img src="images/card-aiux.jpg?v=2" alt="Paper flowers growing from a white base, with small labels for research steps" loading="lazy"></span>
-        <div class="body">
-          <p class="eb">Research practice</p><h3><span class="t">Scaling AI in UX research</span></h3>
-          <p>Shared AI workflows for research teams across 4 business units.</p>
-        </div>
-      </a>
-      <a class="card" href="projects/research-impact.html">
-        <span class="thumb thumb-photo"><img src="images/card-impact-paper.jpg?v=6" alt="Paper timeline with leaves growing along it from signal to outcome" loading="lazy"></span>
-        <div class="body">
-          <p class="eb">Research ops</p><h3><span class="t">Making research impact visible</span></h3>
-          <p>Tracking how 10+ studies shaped product and design decisions.</p>
-        </div>
-      </a>
-      <a class="card hero" href="projects/laundry-systems.html">
-        <span class="thumb thumb-photo"><img src="images/laundry-room-wide.jpg?v=1" alt="Laundry room with a stacked washer and dryer beside dark gray cabinets" loading="lazy"></span>
-        <div class="body">
-          <p class="eb">Connected appliances</p><h3><span class="t">Shaping next-gen connected laundry</span></h3>
+    <h2 class="selw">Selected work <span>Electrolux Group, 2023–2026</span></h2>
+    <div class="spread">
+      <a class="story lead" id="laundry" href="projects/laundry-systems.html">
+        <img src="images/laundry-room-wide.jpg?v=1" width="960" height="540" alt="Laundry room with a stacked washer and dryer beside dark gray cabinets">
+        <div class="tx">
+          <p class="kind">Connected appliances</p>
+          <h3>Shaping <span class="nb">next-gen</span> connected laundry</h3>
           <p>One interaction language across washer, dryer, and app in 16 weeks.</p>
         </div>
       </a>
-
+    </div>
+    <div class="well">
+      <a class="story" id="cleaning" href="projects/home-cleaning.html">
+        <img src="images/work-robot-vacuum.jpg?v=1" width="464" height="452" alt="Robot vacuum cleaning crumbs from a wooden floor">
+        <div class="tx">
+          <p class="kind">Generative research</p>
+          <h3>Designing for <span class="nb">health-driven</span> cleaning</h3>
+          <p>In-home studies that guided product priorities across the cleaning range.</p>
+        </div>
+      </a>
+      <div class="stack">
+      <a class="story" id="aiuxr" href="projects/ai-x-uxr.html">
+        <img src="images/card-aiux.jpg?v=2" width="1600" height="924" alt="Paper flowers growing from a white base, with small labels for research steps">
+        <div class="tx">
+          <p class="kind">Research practice</p>
+          <h3>Scaling AI in UX research</h3>
+          <p>Shared AI workflows for research teams across 4&nbsp;business units.</p>
+        </div>
+      </a>
+      <a class="story" id="impact" href="projects/research-impact.html">
+        <img src="images/card-impact-paper.jpg?v=6" width="960" height="540" alt="Paper timeline with leaves growing along it from signal to outcome">
+        <div class="tx">
+          <p class="kind">Research ops</p>
+          <h3>Making research impact visible</h3>
+          <p>Tracking how 10+ studies shaped product and design decisions.</p>
+        </div>
+      </a>
+      </div>
     </div>
   </section>
   <section id="indep" aria-label="Independent research">
-    <h3 class="org">Independent research</h3>
-    <div class="work">
-      <a class="card" href="projects/productive-friction.html">
-        <span class="thumb thumb-photo thumb-learn"><img src="images/card-learning-2045.jpg?v=6" alt="Learners working around a shared table in a bright, plant-filled studio" loading="lazy"></span>
-        <div class="body">
-          <p class="eb">Education</p><h3><span class="t">Learning with AI in 2045</span></h3>
+    <h2 class="selw">Independent research</h2>
+    <div class="pair">
+      <a class="story feature" id="learning" href="projects/productive-friction.html">
+        <img src="images/card-learning-2045.jpg?v=6" width="1218" height="683" alt="Learners working around a shared table in a bright, plant-filled studio">
+        <div class="tx">
+          <p class="kind">Education</p>
+          <h3>Learning with AI in 2045</h3>
           <p>Imagining embodied AI beyond chatbots.</p>
-          <span class="foot"><span class="status pill sm"><svg class="cal" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>SXSW EDU · March 2027</span></span>
+          <span class="meta talk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>SXSW EDU, March 2027</span>
         </div>
       </a>
-      <a class="card" href="projects/trust-lenses.html">
-        <span class="thumb thumb-photo thumb-fit thumb-paper"><img src="images/card-trust-v2.jpg?v=1" alt="Paper illustration of a person looking at generative AI through layered lenses, between over-trust and under-trust" loading="lazy"></span>
-        <div class="body">
-          <p class="eb">Human-AI interaction</p><h3><span class="t">Calibrating trust in AI</span></h3>
+      <a class="story" id="trust" href="projects/trust-lenses.html">
+        <img src="images/card-trust-v2.jpg?v=1" width="1600" height="887" alt="Paper illustration of a person looking at generative AI through layered lenses, between over-trust and under-trust">
+        <div class="tx">
+          <p class="kind">Human-AI interaction</p>
+          <h3>Calibrating trust in AI</h3>
           <p>What trust is, how it feels, and what’s at risk.</p>
-          <span class="foot"><span class="status">Research in progress</span></span>
+          <span class="meta">Research in progress</span>
         </div>
       </a>
     </div>
