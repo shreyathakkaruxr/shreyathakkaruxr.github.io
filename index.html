@@ -204,32 +204,27 @@ section#work{padding-top:32px}
 section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
 .story{display:block;text-decoration:none;color:var(--ink);scroll-margin-top:88px}
 .story img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.story h3{margin:0 0 8px;font-family:var(--head);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.story h3{margin:0 0 8px;font-family:var(--head);font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.026em;text-wrap:balance}
 .story p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;max-width:44ch;text-wrap:pretty}
 .story .kind{margin:0 0 8px;font-size:13px}
 .story .tx{padding-top:16px}
+#cleaning img{object-position:50% 72%}
 .story .meta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--muted)}
 .story .meta.talk{padding:4px 10px;border-radius:8px;background:#fdf7f6;color:#8a4f4a}
 .story:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 .spread,.well,.pair{display:grid;gap:40px 24px}
-.stack{display:grid;gap:40px}
 .well{margin-top:40px}
 .lead h3{font-size:24px;line-height:1.15;letter-spacing:-.025em}
 .lead .tx p:last-child{font-size:15px}
-.feature h3{font-size:21px}
 @media(min-width:720px){
-  .pair{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .pair>:first-child{grid-column:span 7}.pair>:last-child{grid-column:span 5}
+  .well,.pair{row-gap:0}
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
   .well{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;padding-top:32px;border-top:1px solid var(--hair)}
-  .stack{grid-column:span 2;align-content:space-between;gap:24px}
-  .stack .story{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-  .stack .story+.story{border-top:1px solid var(--hair);padding-top:24px}
-  .stack .tx{padding-top:0}
-
-  .stack .story img{aspect-ratio:2/1}
-  #cleaning img{aspect-ratio:4/3;object-position:50% 70%}
-  .pair img{aspect-ratio:auto;height:clamp(155px,21.5vw,250px)}
-  #learning img{object-position:50% 78%}
+  .well .story,.pair .story{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start}
+  .well .tx,.pair .tx{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .well .story h3,.pair .story h3{margin-bottom:0;padding-bottom:8px}
+  .pair .story{grid-row:span 5}.pair .tx{grid-row:span 4}
+  .story .meta{justify-self:start}
 }
 @media(min-width:1000px){
   .lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end}
@@ -282,7 +277,6 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
           <p>In-home studies that guided product priorities across the cleaning range.</p>
         </div>
       </a>
-      <div class="stack">
       <a class="story" id="aiuxr" href="projects/ai-x-uxr.html">
         <img src="images/card-aiux.jpg?v=2" width="1600" height="924" alt="Paper flowers growing from a white base, with small labels for research steps">
         <div class="tx">
@@ -299,13 +293,12 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
           <p>Tracking how 10+ studies shaped product and design decisions.</p>
         </div>
       </a>
-      </div>
     </div>
   </section>
   <section id="indep" aria-label="Independent research">
     <h2 class="selw">Independent research</h2>
     <div class="pair">
-      <a class="story feature" id="learning" href="projects/productive-friction.html">
+      <a class="story" id="learning" href="projects/productive-friction.html">
         <img src="images/card-learning-2045.jpg?v=6" width="1218" height="683" alt="Learners working around a shared table in a bright, plant-filled studio">
         <div class="tx">
           <p class="kind">Education</p>

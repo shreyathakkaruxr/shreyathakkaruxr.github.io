@@ -130,13 +130,16 @@ section h2{font-family:var(--head);font-size:21px;line-height:1.2;font-weight:60
 section{margin-bottom:64px}
 .rows b{font-size:15px;line-height:1.4}
 .rows b:has(+span){font-weight:500}.rows li.ln b{font-weight:400}.rows .nw{display:inline}
-.moments{padding:0}.talks{margin-bottom:40px}
+.moments{padding:0}.talks{margin-bottom:64px}
+.ends section{margin-bottom:0}.ends{row-gap:64px}
+.rows span{font-size:15px}
+.pill{font-size:13px}
 .conf .rows{display:grid;gap:20px 24px}.conf .rows li{margin:0}
-.ends{display:grid;gap:0 24px}
+.ends{display:grid;column-gap:24px}
 .contact{flex-wrap:wrap;gap:8px 16px}.contact .pill.spk{margin-left:0}
 @media(max-width:719px){header{padding-top:56px}}
 @media(min-width:720px){
-  header{flex-wrap:nowrap}
+  header{flex-wrap:nowrap;padding:56px 0 55px}
   .conf .rows{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ends{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
