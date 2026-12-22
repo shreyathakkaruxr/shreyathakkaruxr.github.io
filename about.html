@@ -148,6 +148,14 @@ section{margin-bottom:64px}
   .exp,.meth{grid-column:span 6}
   .ends{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+/* Spacing: more room between and inside sections on tablet and desktop */
+@media(min-width:720px){
+  header{padding-bottom:135px}
+  section h2{padding-top:64px;margin-bottom:32px}
+  section,.talks{margin-bottom:112px}
+  .ends section{margin-bottom:0}.ends{row-gap:112px}
+  footer{padding-top:112px}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
