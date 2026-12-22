@@ -12,11 +12,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
-<title>Calibrating trust in AI · Shreya Thakkar</title>
+<title>Calibrating trust in AI | Shreya Thakkar</title>
 <meta name="description" content="Six lenses on trust in generative AI.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shreya Thakkar">
-<meta property="og:title" content="Calibrating trust in AI · Shreya Thakkar">
+<meta property="og:title" content="Calibrating trust in AI | Shreya Thakkar">
 <meta property="og:description" content="Six lenses on trust in generative AI.">
 <meta property="og:url" content="https://shreyathakkaruxr.github.io/projects/trust-lenses.html">
 <meta property="og:image" content="https://shreyathakkaruxr.github.io/images/og-share.jpg">
@@ -65,7 +65,7 @@ h1{font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.025em;margin
 .lede{color:var(--muted);font-size:17px;margin:0;max-width:52ch}
 
 
-.src{font-size:12px;color:var(--muted);margin:32px 0 0}
+.src{font-size:13px;color:var(--muted);margin:32px 0 0}
 .src a{color:var(--accent);text-decoration:none}
 footer{padding:72px 0 48px;color:var(--muted);font-size:13px;text-align:center}
 footer p{margin:0 0 6px}
@@ -200,7 +200,7 @@ footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#
   </nav>
 
   <header class="top">
-    <p class="eyebrow">Independent · Human-AI interaction</p>
+    <p class="eyebrow">Independent, human-AI interaction</p>
     <h1>Calibrating trust in AI</h1>
     <p class="lede">What trust is, how it feels, and what’s at risk.</p>
   </header>
@@ -224,7 +224,7 @@ footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#
   </div></section>
   <section class="ap" id="context"><h2 class="aph">Context</h2><div class="apb">
     <p class="apl">Trust in AI shifts with the stakes. <span class="scribble">Designing for trust starts with understanding what’s at risk</span>.</p>
-    <p class="credit">Sources: <a href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">People + AI Guidebook, Google PAIR</a> · Inspired by <a href="https://www.media.mit.edu/groups/cyborg-psychology/overview/" target="_blank" rel="noopener">Cyborg Psychology, MIT Media Lab</a></p>
+    <p class="credit">Sources: <a href="https://pair.withgoogle.com/guidebook/" target="_blank" rel="noopener">People + AI Guidebook, Google PAIR</a>; inspired by <a href="https://www.media.mit.edu/groups/cyborg-psychology/overview/" target="_blank" rel="noopener">Cyborg Psychology, MIT Media Lab</a></p>
   </div></section>
 
   <section class="ap" id="where-it-stands"><h2 class="aph">Where it stands</h2><div class="apb">
@@ -297,7 +297,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 links.forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}));})();
 </script>
 <script src="../hscroll.js" defer></script>
-<script>(()=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});const t=()=>document.querySelectorAll(".lt").forEach(e=>e.textContent=f.format(new Date())+" PT");t();setInterval(t,30000);document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())})()</script>
+<script>(()=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});const t=()=>document.querySelectorAll(".fgrid .lt").forEach(e=>e.textContent=f.format(new Date())+" PT");t();setInterval(t,30000);document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())})()</script>
 <script src="../footer.js?v=2" defer></script>
 </body>
 </html>
