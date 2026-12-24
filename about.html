@@ -148,8 +148,21 @@ section{margin-bottom:64px}
   .exp,.meth{grid-column:span 6}
   .ends{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-/* Spacing: more room between the intro and the divider */
-@media(min-width:720px){header{padding-bottom:135px}}
+/* Spacing: same rhythm as the homepage. 24px on each side of every divider */
+:root{--s:24px}
+header,.contact{margin-top:0}
+header{padding:var(--s) 0;gap:var(--s)}
+.photo{width:134px;height:168px}
+.lede strong{margin-bottom:6px}
+.contact{margin-top:10px}
+section h2{padding-top:var(--s);margin-bottom:12px}
+section,.talks{margin-bottom:var(--s)}
+.ends{row-gap:var(--s)}
+.rows li{margin-bottom:12px}
+.conf .rows{gap:12px var(--s)}
+footer{padding:var(--s) 0}
+.fgrid{margin-bottom:var(--s);padding-top:var(--s)}
+@media(max-width:719px){header{padding-top:32px}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -163,7 +176,7 @@ section{margin-bottom:64px}
   </nav>
 
   <header>
-    <img class="photo" src="images/profile.jpg" width="200" height="250" alt="Shreya Thakkar">
+    <img class="photo" src="images/profile.jpg?v=20" width="134" height="168" alt="Shreya Thakkar">
     <div><h1 class="hname">Shreya Thakkar</h1>
     <p class="lede"><strong>Senior UX Researcher &amp; Strategist</strong>Mixed-methods and human factors research<br>for hardware, software, and AI experiences.</p>
     <p class="contact"><a href="https://www.linkedin.com/in/shreya-thakkar1510/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:shreyathakkar.uxr@gmail.com">Email ↗</a><a class="pill spk" href="https://schedule.sxswedu.com/2027/events/PP1163387" target="_blank" rel="noopener"><svg class="cal" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Speaking at SXSW EDU, Austin, March&nbsp;2027&nbsp;↗</a></p></div>
@@ -188,11 +201,11 @@ section{margin-bottom:64px}
 </div>
 <section class="talks" aria-labelledby="h-moments"><h2 id="h-moments">Talks and workshops</h2>
 <ul class="carousel" id="carousel">
-      <li tabindex="0" class="on"><figure><span class="slot"><img data-fx="50" style="object-position:50% 50%" src="images/about-wuc-talk.jpg?v=2" width="2000" height="1333" loading="lazy" alt="Shreya speaking at the World Usability Congress"></span><figcaption>World Usability Congress, Austria</figcaption></figure></li>
-      <li tabindex="0"><figure><span class="slot"><img data-fx="50" style="object-position:50% 35%" src="images/about-wuc.jpg?v=2" width="1561" height="2000" loading="lazy" alt="Shreya at the World Usability Congress in Graz, Austria"></span><figcaption>World Usability Congress, Austria</figcaption></figure></li>
-      <li tabindex="0"><figure><span class="slot"><img data-fx="38" style="object-position:50% 50%" src="images/about-panel.jpg?v=2" width="2000" height="1333" loading="lazy" alt="Shreya on a panel with three other speakers at Be Unconventional"></span><figcaption>IDSA Women in Design, Denver<span class="credit">Photo credit: Andrew Shafer</span></figcaption></figure></li>
-      <li tabindex="0"><figure><span class="slot"><img data-fx="96" style="object-position:50% 50%" src="images/about-workshop.jpg?v=2" width="1693" height="1270" loading="lazy" alt="Shreya facilitating a co-design workshop while a participant presents a sketch"></span><figcaption>DTDC, Washington DC</figcaption></figure></li>
-      <li tabindex="0"><figure><span class="slot"><img data-fx="92" style="object-position:50% 50%" src="images/about-aiga.jpg" width="1843" height="2000" loading="lazy" alt="Shreya presenting at AIGA Weave"></span><figcaption>AIGA Weave, Illinois</figcaption></figure></li>
+      <li tabindex="0" class="on"><figure><span class="slot"><img data-fx="50" style="object-position:50% 50%" src="images/about-wuc-talk.jpg?v=20" width="2000" height="1333" loading="lazy" alt="Shreya speaking at the World Usability Congress"></span><figcaption>World Usability Congress, Austria</figcaption></figure></li>
+      <li tabindex="0"><figure><span class="slot"><img data-fx="50" style="object-position:50% 35%" src="images/about-wuc.jpg?v=20" width="1561" height="2000" loading="lazy" alt="Shreya at the World Usability Congress in Graz, Austria"></span><figcaption>World Usability Congress, Austria</figcaption></figure></li>
+      <li tabindex="0"><figure><span class="slot"><img data-fx="38" style="object-position:50% 50%" src="images/about-panel.jpg?v=20" width="2000" height="1333" loading="lazy" alt="Shreya on a panel with three other speakers at Be Unconventional"></span><figcaption>IDSA Women in Design, Denver<span class="credit">Photo credit: Andrew Shafer</span></figcaption></figure></li>
+      <li tabindex="0"><figure><span class="slot"><img data-fx="96" style="object-position:50% 50%" src="images/about-workshop.jpg?v=20" width="1693" height="1270" loading="lazy" alt="Shreya facilitating a co-design workshop while a participant presents a sketch"></span><figcaption>DTDC, Washington DC</figcaption></figure></li>
+      <li tabindex="0"><figure><span class="slot"><img data-fx="92" style="object-position:50% 50%" src="images/about-aiga.jpg?v=20" width="1843" height="2000" loading="lazy" alt="Shreya presenting at AIGA Weave"></span><figcaption>AIGA Weave, Illinois</figcaption></figure></li>
     </ul></section>
 <section class="conf" aria-labelledby="h-conf"><h2 id="h-conf">Conferences</h2>
 <ul class="rows">

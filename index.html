@@ -231,8 +231,32 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
   .lead img{grid-column:span 8;aspect-ratio:2.4;object-position:50% 62%}.lead .tx{grid-column:span 4;padding:0}
   .lead h3{font-size:26px;line-height:1.15;letter-spacing:-.025em;margin-bottom:8px}
 }
-/* Spacing: more room between the intro and the divider */
-@media(min-width:720px){header{padding-bottom:184px}}
+/* Spacing: one rhythm. 24px on each side of every divider and between stories, 12px between a photo and its text */
+:root{--s:24px}
+header,header .intro{padding-bottom:0}
+header{padding-top:32px;padding-bottom:var(--s)}
+@media(min-width:720px){header{padding-top:42px}}
+header .intro{padding-bottom:66px}
+section#work{padding-top:var(--s)}
+section#indep{margin-top:var(--s);padding-top:var(--s)}
+.selw{margin-bottom:12px}
+.spread,.well,.pair{gap:var(--s)}
+.well{margin-top:var(--s)}
+.story .tx{padding-top:12px}
+.story .kind{margin-bottom:4px}
+.story h3,.lead h3{margin-bottom:4px}
+.story .meta{margin-top:8px}
+footer{padding:var(--s) 0}
+.fgrid{margin-bottom:var(--s);padding-top:var(--s)}
+@media(min-width:720px){
+  .well,.pair{row-gap:0}
+  .well{padding-top:var(--s)}
+  .well .story h3,.pair .story h3{margin-bottom:0;padding-bottom:4px}
+}
+@media(min-width:1000px){.lead .tx{padding-top:0}.lead h3{margin-bottom:4px}}
+
+/* Independent research cards: same size and columns as the row of three above */
+@media(min-width:720px){.pair{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -248,21 +272,13 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
   <header>
     <div class="hero"><div class="intro"><svg class="marrow" aria-hidden="true"><path class="ms" fill="none" pathLength="1"/><path class="mh" fill="none" pathLength="1"/></svg><h1 class="hname">Hi, I’m Shreya, a senior UX <span class="role">researcher</span> and strategist.</h1>
     <p class="lede l2">I lead research that helps teams turn <b class="em">complex human <span class="anc">behavior</span><span class="note" aria-hidden="true"><span class="nt">habits, workarounds,<br>and the meaning behind them</span><svg viewBox="0 0 34 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M24 4C12 6 6 16 8 32"/><path pathLength="1" d="M3 27l5 6 5-6"/></svg></span></b><br class="mbr"> into confident product decisions across physical and digital experiences.</p></div></div>
-    <div class="toc" role="navigation" aria-label="Projects on this page"><h2>Projects</h2><ul>
-      <li><a href="#laundry">Shaping next-gen connected laundry</a></li>
-      <li><a href="#cleaning">Designing for health-driven cleaning</a></li>
-      <li><a href="#aiuxr">Scaling AI in UX research</a></li>
-      <li><a href="#impact">Making research impact visible</a></li>
-      <li><a href="#learning">Learning with AI in 2045</a></li>
-      <li><a href="#trust">Calibrating trust in AI</a></li>
-    </ul></div>
   </header>
 
   <section id="work" aria-label="Selected work">
     <h2 class="selw">Selected work <span>Electrolux Group, 2023–2026</span></h2>
     <div class="spread">
       <a class="story lead" id="laundry" href="projects/laundry-systems.html">
-        <img src="images/laundry-room-wide.jpg?v=1" width="960" height="540" alt="Laundry room with a stacked washer and dryer beside dark gray cabinets">
+        <img src="images/laundry-room-wide.jpg?v=20" width="960" height="540" alt="Laundry room with a stacked washer and dryer beside deep red cabinets">
         <div class="tx">
           <p class="kind">Connected appliances</p>
           <h3>Shaping <span class="nb">next-gen</span> connected laundry</h3>
@@ -272,7 +288,7 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
     </div>
     <div class="well">
       <a class="story" id="cleaning" href="projects/home-cleaning.html">
-        <img src="images/work-robot-vacuum.jpg?v=1" width="464" height="452" alt="Robot vacuum cleaning crumbs from a wooden floor">
+        <img src="images/work-robot-vacuum.jpg?v=20" width="464" height="452" alt="Robot vacuum cleaning crumbs from a wooden floor">
         <div class="tx">
           <p class="kind">Generative research</p>
           <h3>Designing for <span class="nb">health-driven</span> cleaning</h3>
@@ -280,7 +296,7 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
         </div>
       </a>
       <a class="story" id="aiuxr" href="projects/ai-x-uxr.html">
-        <img src="images/card-aiux.jpg?v=2" width="1600" height="924" alt="Paper flowers growing from a white base, with small labels for research steps">
+        <img src="images/card-aiux.jpg?v=20" width="1600" height="924" alt="Paper flowers growing from a white base, with small labels for research steps">
         <div class="tx">
           <p class="kind">Research practice</p>
           <h3>Scaling AI in UX research</h3>
@@ -288,7 +304,7 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
         </div>
       </a>
       <a class="story" id="impact" href="projects/research-impact.html">
-        <img src="images/card-impact-paper.jpg?v=6" width="960" height="540" alt="Paper timeline with leaves growing along it from signal to outcome">
+        <img src="images/card-impact-paper.jpg?v=20" width="960" height="540" alt="Paper timeline with leaves growing along it from signal to outcome">
         <div class="tx">
           <p class="kind">Research ops</p>
           <h3>Making research impact visible</h3>
@@ -301,7 +317,7 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
     <h2 class="selw">Independent research</h2>
     <div class="pair">
       <a class="story" id="learning" href="projects/productive-friction.html">
-        <img src="images/card-learning-2045.jpg?v=6" width="1218" height="683" alt="Learners working around a shared table in a bright, plant-filled studio">
+        <img src="images/card-learning-2045.jpg?v=20" width="1218" height="683" alt="Learners working around a shared table with a small yellow robot in a plant-filled studio">
         <div class="tx">
           <p class="kind">Education</p>
           <h3>Learning with AI in 2045</h3>
@@ -310,7 +326,7 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
         </div>
       </a>
       <a class="story" id="trust" href="projects/trust-lenses.html">
-        <img src="images/card-trust-v2.jpg?v=1" width="1600" height="887" alt="Paper illustration of a person looking at generative AI through layered lenses, between over-trust and under-trust">
+        <img src="images/card-trust-v2.jpg?v=20" width="1600" height="887" alt="Paper illustration of a person looking at generative AI through layered lenses, between over-trust and under-trust">
         <div class="tx">
           <p class="kind">Human-AI interaction</p>
           <h3>Calibrating trust in AI</h3>
