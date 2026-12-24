@@ -233,10 +233,8 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
 }
 /* Spacing: one rhythm. 24px on each side of every divider and between stories, 12px between a photo and its text */
 :root{--s:24px}
-header,header .intro{padding-bottom:0}
-header{padding-top:32px;padding-bottom:var(--s)}
-@media(min-width:720px){header{padding-top:42px}}
-header .intro{padding-bottom:66px}
+/* the intro keeps its open space above and below */
+@media(min-width:720px){header{padding-bottom:184px}}
 section#work{padding-top:var(--s)}
 section#indep{margin-top:var(--s);padding-top:var(--s)}
 .selw{margin-bottom:12px}
