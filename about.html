@@ -151,7 +151,7 @@ section{margin-bottom:64px}
 /* Spacing: same rhythm as the homepage. 24px on each side of every divider */
 :root{--s:24px}
 /* the intro keeps its open space and full-size portrait */
-@media(min-width:720px){header{padding-bottom:135px}}
+@media(min-width:720px){header{padding-bottom:45px}}
 section h2{padding-top:var(--s);margin-bottom:12px}
 section,.talks{margin-bottom:var(--s)}
 .ends{row-gap:var(--s)}
@@ -159,6 +159,9 @@ section,.talks{margin-bottom:var(--s)}
 .conf .rows{gap:12px var(--s)}
 footer{padding:var(--s) 0}
 .fgrid{margin-bottom:var(--s);padding-top:var(--s)}
+
+/* Desktop rows sit closer: 16px on each side of every divider and between columns */
+@media(min-width:720px){:root{--s:16px}.top,.ends,.conf .rows,.fgrid{column-gap:var(--s)}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
