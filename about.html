@@ -160,8 +160,19 @@ section,.talks{margin-bottom:var(--s)}
 footer{padding:var(--s) 0}
 .fgrid{margin-bottom:var(--s);padding-top:var(--s)}
 
-/* Desktop rows sit closer: 16px on each side of every divider and between columns */
-@media(min-width:720px){:root{--s:16px}.top,.ends,.conf .rows,.fgrid{column-gap:var(--s)}}
+/* This page is mostly text, so it breathes a little more: 24px around dividers and between columns, 16px between every row */
+.top,.ends,.conf .rows,.fgrid{column-gap:24px}
+section h2{margin-bottom:16px}
+.rows li{margin-bottom:16px}
+.conf .rows{row-gap:16px}
+/* Three columns, with Contact on its own row below */
+@media(min-width:720px){
+  .ends{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reach{grid-column:1/-1}
+  .reach .rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .reach .rows li{margin-bottom:0}
+}
+.reach .rows li.ln>a{justify-content:flex-start;gap:6px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -241,7 +252,7 @@ footer{padding:var(--s) 0}
           <li class="ln"><b>World Design Congress, London</b><span>2025</span></li>
           <li class="ln"><b>Cumulus, Nantes</b><span>2025</span></li>
         </ul></section>
-<section class="" aria-labelledby="h-contact"><h2 id="h-contact">Contact</h2>
+<section class="reach" aria-labelledby="h-contact"><h2 id="h-contact">Contact</h2>
 <ul class="rows">
           <li class="ln"><a href="https://www.linkedin.com/in/shreya-thakkar1510/" target="_blank" rel="noopener"><b>LinkedIn</b><span>↗</span></a></li>
           <li class="ln"><a href="mailto:shreyathakkar.uxr@gmail.com"><b>shreyathakkar.uxr@gmail.com</b><span>↗</span></a></li>
