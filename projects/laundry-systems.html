@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .hero{margin:40px 0 56px}
 .sep{border:0;border-top:1px solid var(--hair);margin:0 0 56px}
@@ -269,7 +269,7 @@ header.top .lede{margin:0;max-width:none}
 .dpair-co{margin-top:0}
 .dco{position:relative}
 .dco .callout{position:absolute;left:72%;top:33%;width:1px;height:1px;overflow:visible;z-index:2;pointer-events:none}
-.dco .callout text{font-family:'Shadows Into Light',cursive;font-weight:400;font-size:17px;fill:var(--accent)}
+.dco .callout text{font-family:'Homemade Apple',cursive;font-weight:400;font-size:15px;fill:var(--accent)}
 .dco .callout path{fill:none;stroke:var(--accent);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:720px){.dco .dbox.dphoto{aspect-ratio:758/533}}
 
@@ -333,7 +333,7 @@ header.top .lede{margin:0;max-width:none}
 .callout .cm{display:none}
 @media(max-width:719px){.callout .cd{display:none}.callout .cm{display:inline}}
 
-footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#3a3a3c;display:inline-block;transform:rotate(-1deg);filter:url(#pencil);margin-top:4px}
+footer .sig span{font-family:'Homemade Apple',cursive;font-size:14px;line-height:1.8;color:#1d1d1f;display:inline-block;transform:rotate(-1deg);margin-top:4px}
 
 /* Arrow motion (Material 3 emphasized): label settles in, stem draws, head flicks in. Slow and calm; only the arrow moves. Plays once in view; ends fully visible. */
 @media(prefers-reduced-motion:no-preference){
@@ -345,6 +345,13 @@ footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#
 }
 @media(max-width:720px){.callout text,.mlabel i{font-size:15px!important}.callout text.cm{transform:translateX(-6px)}}
 .fgrid{max-width:1180px;margin:0 auto 40px;padding:24px 32px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;position:relative}.fgrid::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--hair)}.fgrid dt{font-size:13px;font-weight:400;color:var(--muted);margin:0 0 4px}.fgrid dd{margin:0;color:var(--ink);font-size:15px}.fgrid a{color:var(--ink);text-decoration:none}.fgrid a:hover{color:var(--muted)}@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr;row-gap:20px;padding:24px 16px 0}.fgrid::before{left:16px;right:16px}}
+/* Handwritten labels: keep the long S clear of the arrow */
+.dco .callout text{transform:translate(9px,-1px)}
+@media(max-width:760px){.dco .callout text{transform:translate(-7px,-5px)}}
+/* Footer signature: room above it, and pen-ink strokes (slightly heavier, with ink pooling darker and lighter along the line) */
+.fgrid{margin-bottom:48px}
+footer .sig{margin-top:0}
+footer .sig span{font-size:17px;line-height:1.8;color:#15171f;margin-top:0;-webkit-text-stroke:.35px #15171f;filter:url(#ink)}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -576,7 +583,7 @@ footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#
 
 <footer>
   <dl class="fgrid"><div><dt>© <span class="yr">2026</span></dt><dd>Shreya Thakkar</dd></div><div><dt>Based in</dt><dd>Sunnyvale, CA</dd></div><div><dt>Local time</dt><dd class="lt">PT</dd></div><div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/shreya-thakkar1510" target="_blank" rel="noopener">LinkedIn</a></dd></div></dl>
-  <p class="sig"><span>Powered by caffeine and curiosity</span></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></svg>
+  <p class="sig"><span>Powered by caffeine and curiosity</span></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-3%" y="-15%" width="106%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 -.38" result="flow"/><feComposite in="d" in2="flow" operator="arithmetic" k1=".5" k2=".5" k3="0" k4="0"/></filter></svg>
 </footer>
 
 <script>

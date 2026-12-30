@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--ink:#1d1d1f;--muted:#6e6e73;--hair:#e5e5ea;--accent:#041e42;
   --sand:#63768f;--sage:#6f7f62;--clay:#a0684a;--navy:#041e42}
@@ -129,7 +129,7 @@ section#indep .card:nth-child(1) .thumb{background:#f6eee9}
 
 .card .status.pill{color:#8a4f4a;background:#fdf7f6}.card:hover .status.pill{background:#f8ecea}
 
-footer .sig span{font-family:'Shadows Into Light',cursive;font-size:16px;color:#3a3a3c;display:inline-block;transform:rotate(-1deg);filter:url(#pencil);margin-top:4px}
+footer .sig span{font-family:'Homemade Apple',cursive;font-size:14px;line-height:1.8;color:#1d1d1f;display:inline-block;transform:rotate(-1deg);margin-top:4px}
 /* Card hover: soft lime highlighter sweeps behind the title; no lift, no shadow */
 .card:hover{transform:none;box-shadow:none;border-color:#f2f2f5}
 .card h3 .t{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3%2015c18-4%2040-6%2064-6.5%2030-.6%2058%20.4%2086-.6%2014-.5%2030-2%2044-1.4l-1%208.2c-16-.4-30%20.9-46%201.5-26%201-56%20.3-84%20.9-22%20.5-43%202.2-62%204.6z%22%20fill%3D%22%23dcf26a%22/%3E%3Cpath%20d%3D%22M6%2010.5c22-2%2052-3%2086-3%2030%200%2066%20.8%20100%20.2%22%20stroke%3D%22%23dcf26a%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:0 100%;background-size:0% 12px;transition:background-size .5s ease-out;padding:0 2px 7px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -155,14 +155,14 @@ section#indep{margin-top:80px}
 header .hero{flex:1;min-width:0}header .intro{position:relative;padding-bottom:77px}
 .lede.l2{font-size:17px;line-height:1.5;letter-spacing:-.01em;font-weight:400;color:var(--muted);max-width:640px;margin:0}
 .l2 .em{position:relative;display:inline-block;font-weight:500;color:var(--ink)}
-.note{position:absolute;left:44px;top:calc(100% + 28px);width:max-content;font-family:'Shadows Into Light',cursive;font-weight:400;font-size:17px;line-height:1.35;color:#6f8a10;letter-spacing:0;white-space:nowrap;text-align:left;pointer-events:none}
+.note{position:absolute;left:44px;top:calc(100% + 28px);width:max-content;font-family:'Homemade Apple',cursive;font-weight:400;font-size:15px;line-height:1.2;color:#6f8a10;letter-spacing:0;white-space:nowrap;text-align:left;pointer-events:none}
 .note svg{position:absolute;left:-21px;top:-21px;width:22px;height:30px;overflow:visible;transform:scaleY(-1)}
 .marrow{display:none}.mbr{display:none}
 @media(min-width:721px){.note{left:190px;top:calc(100% + 44px)}.note svg{top:-44px;height:50px}}
-@media(max-width:720px){.mbr{display:inline}header .intro{padding-bottom:96px}.lede.l2{position:relative}.l2 .em{position:static;display:inline}.note{font-size:15px;left:auto;right:0;text-align:right}.note svg{display:none}.marrow{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:#6f8a10;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}}
+@media(max-width:720px){.mbr{display:inline}header .intro{padding-bottom:96px}.lede.l2{position:relative}.l2 .em{position:static;display:inline}.note{font-size:17px;left:auto;right:0;text-align:right}.note svg{display:none}.marrow{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;stroke:#6f8a10;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}}
 
 /* hero entrance: everything ends fully visible; runs once */
-.nt{display:inline-block;filter:url(#pencil)}
+.nt{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes sweep{from{background-size:0% 14px}to{background-size:100% 14px}}
@@ -260,6 +260,13 @@ footer{padding:var(--s) 0}
 @media(min-width:720px){:root{--s:16px}.spread,.well,.pair,.lead,.fgrid{column-gap:var(--s)}}
 /* A little extra space before the footer */
 footer{padding-top:48px}
+/* Handwritten note: this script is wide and low, so it needs taller lines */
+.note{line-height:1.75;top:calc(100% + 38px)}
+@media(max-width:480px){.note{font-size:12.5px}}
+/* Footer signature: room above it, and pen-ink strokes (slightly heavier, with ink pooling darker and lighter along the line) */
+.fgrid{margin-bottom:48px}
+footer .sig{margin-top:0}
+footer .sig span{font-size:17px;line-height:1.8;color:#15171f;margin-top:0;-webkit-text-stroke:.35px #15171f;filter:url(#ink)}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -343,7 +350,7 @@ footer{padding-top:48px}
 
 <footer>
   <dl class="fgrid"><div><dt>© <span class="yr">2026</span></dt><dd>Shreya Thakkar</dd></div><div><dt>Based in</dt><dd>Sunnyvale, CA</dd></div><div><dt>Local time</dt><dd class="lt">PT</dd></div><div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/shreya-thakkar1510" target="_blank" rel="noopener">LinkedIn</a></dd></div></dl>
-  <p class="sig"><span>Powered by caffeine and curiosity</span></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="pencil" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="7" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></svg>
+  <p class="sig"><span>Powered by caffeine and curiosity</span></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-3%" y="-15%" width="106%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 -.38" result="flow"/><feComposite in="d" in2="flow" operator="arithmetic" k1=".5" k2=".5" k3="0" k4="0"/></filter></svg>
 </footer>
 <script>
 (()=>{const i=document.querySelector('.intro'),a=document.querySelector('.anc'),n=document.querySelector('.note'),m=document.querySelector('.marrow');
