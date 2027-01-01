@@ -381,6 +381,16 @@ footer .bowl:hover{color:var(--on)}
   .duo img{height:208px}
 }
 @media(min-width:1200px){.duo img{height:240px}}
+
+/* One color: lime, used as a highlighter behind dark text */
+:root{--lime:#dcf26a;--lime-soft:#f3f9d3;--on:var(--ink)}
+nav .links [aria-current],nav .links a.on,nav .links [aria-current]:hover{color:var(--ink);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3%2015c18-4%2040-6%2064-6.5%2030-.6%2058%20.4%2086-.6%2014-.5%2030-2%2044-1.4l-1%208.2c-16-.4-30%20.9-46%201.5-26%201-56%20.3-84%20.9-22%20.5-43%202.2-62%204.6z%22%20fill%3D%22%23dcf26a%22/%3E%3Cpath%20d%3D%22M6%2010.5c22-2%2052-3%2086-3%2030%200%2066%20.8%20100%20.2%22%20stroke%3D%22%23dcf26a%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%3C/svg%3E") no-repeat 0 100%/100% 11px}
+.note,.marrow{color:#4a4d55;stroke:#4a4d55}.note{stroke:none}
+.pill,.contact .pill.spk,.event .pill,.story .meta.talk{background:var(--lime-soft);color:var(--ink)}
+.pill:hover,.contact .pill.spk:hover,.event .pill:hover{background:#eaf4b4}
+.pill:focus-visible{outline-color:var(--ink)}
+.contact a{color:var(--ink)}
+footer .bowl:hover{color:var(--ink);background:var(--lime-soft)}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
