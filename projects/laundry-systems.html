@@ -352,6 +352,28 @@ footer .sig span{font-family:'Mrs Saint Delafield',cursive;font-size:14px;line-h
 .fgrid{margin-bottom:48px}
 footer .sig{margin-top:0}
 footer .sig span{font-size:31px;line-height:1.2;color:#4a4d55;margin-top:0;-webkit-text-stroke:0;filter:url(#ink)}
+
+/* First divider at the same height as the homepage and About */
+@media(min-width:720px) and (max-width:999px){header.top{min-height:351px}}
+/* Side rail: same name and link positions as the homepage */
+@media(min-width:1000px){
+  .wrap{display:grid;grid-template-columns:168px minmax(0,1fr);column-gap:16px}
+  .wrap>nav:first-child{display:contents}
+  .wrap>nav:first-child::before,.wrap>nav:first-child::after{display:none}
+  .wrap>nav:first-child>a:first-child{grid-column:1;grid-row:1;align-self:start;font-size:15px;line-height:25px;padding-top:96px}
+  nav .links{grid-column:1;grid-row:2;align-self:start;position:sticky;top:-28px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:45px;font-size:15px}
+  nav .links [aria-current]{font-weight:500}
+  .wrap>*{grid-column:2}
+  .fgrid{grid-template-columns:168px repeat(3,minmax(0,1fr));column-gap:16px}
+  html{scroll-padding-top:0}
+  header.top{grid-row:1;padding:100px 0 48px;min-height:411px}
+  .lay{display:contents}
+  .lay::before{content:"";grid-column:1/-1;grid-row:2;align-self:start;border-top:1px solid var(--hair)}
+  .toc{grid-column:1;grid-row:2;top:140px;margin-top:168px;padding-top:0}
+  .lmain{grid-column:2;grid-row:2;min-width:0}
+  .pnav::before,.pnav::after{display:none}
+  .lmain .ap{scroll-margin-top:0}.lmain .disc{scroll-margin-top:32px}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">

@@ -320,6 +320,28 @@ footer .sig span{font-family:'Mrs Saint Delafield',cursive;font-size:14px;line-h
 }
 @media(max-width:720px){.callout text,.mlabel i{font-size:28px!important}.callout text.cm{transform:translateX(-6px)}}
 .fgrid{max-width:1180px;margin:0 auto 40px;padding:24px 32px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;position:relative}.fgrid::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--hair)}.fgrid dt{font-size:13px;font-weight:400;color:var(--muted);margin:0 0 4px}.fgrid dd{margin:0;color:var(--ink);font-size:15px}.fgrid a{color:var(--ink);text-decoration:none}.fgrid a:hover{color:var(--muted)}@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr;row-gap:20px;padding:24px 16px 0}.fgrid::before{left:16px;right:16px}}
+
+/* First divider at the same height as the homepage and About */
+@media(min-width:720px) and (max-width:999px){header.top{min-height:351px}}
+/* Side rail: same name and link positions as the homepage */
+@media(min-width:1000px){
+  .wrap{display:grid;grid-template-columns:168px minmax(0,1fr);column-gap:16px}
+  .wrap>nav:first-child{display:contents}
+  .wrap>nav:first-child::before,.wrap>nav:first-child::after{display:none}
+  .wrap>nav:first-child>a:first-child{grid-column:1;grid-row:1;align-self:start;font-size:15px;line-height:25px;padding-top:96px}
+  nav .links{grid-column:1;grid-row:2;align-self:start;position:sticky;top:-28px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:45px;font-size:15px}
+  nav .links [aria-current]{font-weight:500}
+  .wrap>*{grid-column:2}
+  .fgrid{grid-template-columns:168px repeat(3,minmax(0,1fr));column-gap:16px}
+  html{scroll-padding-top:0}
+  header.top{grid-row:1;padding:100px 0 48px;min-height:411px}
+  .lay{display:contents}
+  .lay::before{content:"";grid-column:1/-1;grid-row:2;align-self:start;border-top:1px solid var(--hair)}
+  .toc{grid-column:1;grid-row:2;top:140px;margin-top:168px;padding-top:0}
+  .lmain{grid-column:2;grid-row:2;min-width:0}
+  .pnav::before,.pnav::after{display:none}
+  .lmain .ap{scroll-margin-top:0}.lmain .disc{scroll-margin-top:32px}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">

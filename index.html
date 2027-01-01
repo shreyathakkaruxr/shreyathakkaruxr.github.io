@@ -267,6 +267,39 @@ footer{padding-top:48px}
 .fgrid{margin-bottom:48px}
 footer .sig{margin-top:0}
 footer .sig span{font-size:31px;line-height:1.2;color:#4a4d55;margin-top:0;-webkit-text-stroke:0;filter:url(#ink)}
+
+/* Side-rail layout: name and section links on the left, two columns of large images on the right */
+.duo{display:grid;gap:32px 16px}
+.duo .story .tx{padding-top:10px}
+.duo .story h3{margin:0 0 2px;font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.01em;text-wrap:wrap}
+.duo .kd{font-weight:400;color:var(--muted)}
+.duo .story p{max-width:none}
+.selw{margin-bottom:16px}
+section#indep{margin-top:40px}
+/* Wide and narrow: each row pairs a 7-column and a 5-column image at one shared height */
+.duo .kd{display:block}
+@media(min-width:720px){
+  .duo{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .duo img{aspect-ratio:auto;height:clamp(220px,21vw,300px)}
+  #laundry,#impact,#trust{grid-column:span 7}
+  #cleaning,#aiuxr,#learning{grid-column:span 5}
+}
+@media(min-width:1000px){
+  .wrap{display:grid;grid-template-columns:168px minmax(0,1fr);column-gap:16px}
+  nav{display:contents}
+  nav::before,nav::after{display:none}
+  nav>a:first-child{grid-column:1;grid-row:1;align-self:start;font-size:15px;line-height:25px;padding-top:var(--top)}
+  nav .links{grid-column:1;grid-row:2/4;align-self:start;position:sticky;top:0;flex-direction:column;align-items:flex-start;gap:10px;padding-top:17px;font-size:15px}
+  :root{--top:96px}
+  header{grid-column:2;grid-row:1;align-items:flex-start;padding:var(--top) 0 0;min-height:411px}
+  section#work{grid-column:2;grid-row:2;position:relative;border-top:0}
+  section#work::before{content:"";position:absolute;top:0;left:-184px;right:0;border-top:1px solid var(--hair)}
+  section#indep{grid-column:2;grid-row:3}
+  html{scroll-padding-top:0}
+  nav .links a{transition:color .2s}
+  nav .links a.on{color:var(--ink);font-weight:500}
+  .fgrid{grid-template-columns:168px repeat(3,minmax(0,1fr))}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -286,38 +319,32 @@ footer .sig span{font-size:31px;line-height:1.2;color:#4a4d55;margin-top:0;-webk
 
   <section id="work" aria-label="Selected work">
     <h2 class="selw">Selected work <span>Electrolux Group, 2023–2026</span></h2>
-    <div class="spread">
-      <a class="story lead" id="laundry" href="projects/laundry-systems.html">
+    <div class="duo">
+      <a class="story" id="laundry" href="projects/laundry-systems.html">
         <img src="images/laundry-room-wide.jpg?v=20" width="960" height="540" alt="Laundry room with a stacked washer and dryer beside deep red cabinets">
         <div class="tx">
-          <p class="kind">Connected appliances</p>
-          <h3>Shaping <span class="nb">next-gen</span> connected laundry</h3>
+          <h3>Shaping <span class="nb">next-gen</span> connected laundry <span class="kd">Connected appliances</span></h3>
           <p>One interaction language across washer, dryer, and app in 16 weeks.</p>
         </div>
       </a>
-    </div>
-    <div class="well">
       <a class="story" id="cleaning" href="projects/home-cleaning.html">
         <img src="images/work-robot-vacuum.jpg?v=20" width="464" height="452" alt="Robot vacuum cleaning crumbs from a wooden floor">
         <div class="tx">
-          <p class="kind">Generative research</p>
-          <h3>Designing for <span class="nb">health-driven</span> cleaning</h3>
+          <h3>Designing for <span class="nb">health-driven</span> cleaning <span class="kd">Generative research</span></h3>
           <p>In-home studies that guided product priorities across the cleaning range.</p>
         </div>
       </a>
       <a class="story" id="aiuxr" href="projects/ai-x-uxr.html">
         <img src="images/card-aiux.jpg?v=20" width="1600" height="924" alt="Paper flowers growing from a white base, with small labels for research steps">
         <div class="tx">
-          <p class="kind">Research practice</p>
-          <h3>Scaling AI in UX research</h3>
+          <h3>Scaling AI in UX research <span class="kd">Research practice</span></h3>
           <p>Shared AI workflows for research teams across 4&nbsp;business units.</p>
         </div>
       </a>
       <a class="story" id="impact" href="projects/research-impact.html">
         <img src="images/card-impact-paper.jpg?v=20" width="960" height="540" alt="Paper timeline with leaves growing along it from signal to outcome">
         <div class="tx">
-          <p class="kind">Research ops</p>
-          <h3>Making research impact visible</h3>
+          <h3>Making research impact visible <span class="kd">Research ops</span></h3>
           <p>Tracking how 10+ studies shaped product and design decisions.</p>
         </div>
       </a>
@@ -325,12 +352,11 @@ footer .sig span{font-size:31px;line-height:1.2;color:#4a4d55;margin-top:0;-webk
   </section>
   <section id="indep" aria-label="Independent research">
     <h2 class="selw">Independent research</h2>
-    <div class="pair">
+    <div class="duo">
       <a class="story" id="learning" href="projects/productive-friction.html">
         <img src="images/card-learning-2045.jpg?v=20" width="1218" height="683" alt="Learners working around a shared table with a small yellow robot in a plant-filled studio">
         <div class="tx">
-          <p class="kind">Education</p>
-          <h3>Learning with AI in 2045</h3>
+          <h3>Learning with AI in 2045 <span class="kd">Education</span></h3>
           <p>Imagining embodied AI beyond chatbots.</p>
           <span class="meta talk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>SXSW EDU, March 2027</span>
         </div>
@@ -338,8 +364,7 @@ footer .sig span{font-size:31px;line-height:1.2;color:#4a4d55;margin-top:0;-webk
       <a class="story" id="trust" href="projects/trust-lenses.html">
         <img src="images/card-trust-v2.jpg?v=20" width="1600" height="887" alt="Paper illustration of a person looking at generative AI through layered lenses, between over-trust and under-trust">
         <div class="tx">
-          <p class="kind">Human-AI interaction</p>
-          <h3>Calibrating trust in AI</h3>
+          <h3>Calibrating trust in AI <span class="kd">Human-AI interaction</span></h3>
           <p>What trust is, how it feels, and what’s at risk.</p>
           <span class="meta">Research in progress</span>
         </div>
@@ -369,6 +394,12 @@ draw();addEventListener('resize',draw);const l2=document.querySelector('.intro .
 <script>
 (()=>{const r=document.querySelector('.hname .role');if(!r||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 let busy=false;r.addEventListener('mouseenter',()=>{if(busy)return;busy=true;r.style.animation='none';void r.offsetWidth;r.style.animation='sweep 1.2s cubic-bezier(.2,0,0,1) both';setTimeout(()=>busy=false,1200)})})();
+</script>
+<script>
+/* Side links: mark the section being read */
+(()=>{const L=[['work','a[href="./#work"]'],['indep','a[href="./#indep"]']].map(([i,q])=>[document.getElementById(i),document.querySelector('nav .links '+q)]);
+function up(){const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let c=0;if(end||L[1][0].getBoundingClientRect().top<innerHeight*.4)c=1;L.forEach(([,a],i)=>{a.classList.toggle('on',i===c);i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})();
 </script>
 <script src="hscroll.js" defer></script>
 <script>(()=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});const t=()=>document.querySelectorAll(".fgrid .lt").forEach(e=>e.textContent=f.format(new Date())+" PT");t();setInterval(t,30000);document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())})()</script>
