@@ -387,6 +387,13 @@ figcaption,.dcell figcaption,.dimg figcaption,.dfig figcaption,.shot figcaption{
   .dpair-app .dcell>.dbox,.dpair-app .dcell>img,.dpair-app .dcell .rs,.dpair-app .dcell>div{height:280px!important;aspect-ratio:auto!important}.dpair-app .appbox img{object-fit:cover!important}
   .disc + .disc{margin-top:40px;padding-top:23px}
 }
+
+/* Tiny bowl beside the footer line: opens the pottery studio */
+footer .sig{display:flex;justify-content:center;align-items:center;gap:8px}
+footer .bowl{display:inline-grid;place-items:center;width:40px;height:40px;margin:-4px 0;color:#4a4d55;border-radius:8px}
+footer .bowl:hover{color:#9c4f38}
+footer .bowl:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+@media(min-width:1000px){.toc{top:168px;margin-top:176px}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -396,7 +403,7 @@ figcaption,.dcell figcaption,.dimg figcaption,.dfig figcaption,.shot figcaption{
 <main class="wrap">
   <nav>
     <a href="../">Shreya Thakkar</a>
-    <span class="links"><a href="../#work" aria-current="page">Work</a><a href="../#indep">Independent research</a><a href="../about.html">About</a></span>
+    <span class="links"><a href="../#work" aria-current="page">Work</a><a href="../#indep">Independent research</a><a href="../play.html">Play</a><a href="../about.html">About</a></span>
   </nav>
 
   <header class="top">
@@ -585,7 +592,7 @@ figcaption,.dcell figcaption,.dimg figcaption,.dfig figcaption,.shot figcaption{
 
 <footer>
   <dl class="fgrid"><div><dt>© <span class="yr">2026</span></dt><dd>Shreya Thakkar</dd></div><div><dt>Based in</dt><dd>Sunnyvale, CA</dd></div><div><dt>Local time</dt><dd class="lt">PT</dd></div><div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/shreya-thakkar1510" target="_blank" rel="noopener">LinkedIn</a></dd></div></dl>
-  <p class="sig"><span>Powered by caffeine and curiosity</span></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-3%" y="-15%" width="106%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 -.38" result="flow"/><feComposite in="d" in2="flow" operator="arithmetic" k1=".5" k2=".5" k3="0" k4="0"/></filter></svg>
+  <p class="sig"><span>Powered by caffeine and curiosity</span><a class="bowl" href="../play.html" aria-label="Open the pottery studio" title="Pottery studio"><svg viewBox="0 0 34 32" width="27" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 14.6c4.6-1.7 22-2.2 27.4-.3-4.800 2-22.600 2.300-27.400.3z"/><path d="M3.300 15c.7 6.400 3.700 10.800 8.400 12.200 3.100.7 7.500.7 10.500-.1 4.700-1.500 7.700-5.900 8.200-12.300"/><path d="M12.300 27.500l-.5 2.300c3.200.7 7 .7 10.100-.1l-.5-2.400"/><path d="M13.300 9.200c-1.500-1.800 1.300-3-.1-5.200M19.600 9c-1.500-1.900 1.400-3.100 0-5.500"/></svg></a></p><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="ink" x="-3%" y="-15%" width="106%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 -.38" result="flow"/><feComposite in="d" in2="flow" operator="arithmetic" k1=".5" k2=".5" k3="0" k4="0"/></filter></svg>
 </footer>
 
 <script>
