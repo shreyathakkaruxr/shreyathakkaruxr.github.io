@@ -1609,7 +1609,7 @@ var morph=null,rise=null,flight=null,fade=null,formN=0;
 /* the piece on the viewing table, how it is tilted, and any spin left in it */
 var shown=null,tiltV=.32,tiltBG=0,bgH=0,spinV=0,hold_=null;
 var pieces=[],sel=-1,gone=null,visit=false,grab=null,camT=null,tableDirty=true,arranged=false;
-var KEY='potters-wheel-table';
+var KEY='potters-wheel-table',tableAt=0;
 /* every piece anyone has made, oldest first. Each shelf unit shows MAXP of them */
 var all=[],page=0,share=null;
 function isMine(p){if(p.by==='shelf'||p.by==='wall')return false;return !share||!p.by||p.by===share.uid;}
@@ -1742,7 +1742,7 @@ var HOST='Shreya',solo=false;
 function goSolo(){
   if(share&&share.ready||solo)return;solo=true;
   try{JSON.parse($('shelfNow').textContent).forEach(function(o){var p=unpackPiece(o,'shelf');if(p)all.push(p);});}catch(e){}
-  showPage(0);if(state==='table'&&!fade)setTableCam();tableUI();loadWall();
+  showPage(0);if(state==='table')setTableCam();tableUI();loadWall();
 }
 /* a visitor cannot save here, so they send the piece instead */
 function mustSend(){return false;}
@@ -1759,7 +1759,7 @@ function loadWall(){
       all.push(p);
     });
     var held=pieces[sel];showPage(page);sel=held?pieces.indexOf(held):-1;
-    if(state==='table'&&!fade)setTableCam();tableUI();
+    if(state==='table')setTableCam();tableUI();
   }).catch(function(){});
 }
 function postPiece(p){
@@ -2209,7 +2209,8 @@ function drawFade(){
 function render(){
   if(state==='view'){renderView();return;}
   if(state==='table'){
-    if(tableDirty||fade){renderTable();drawFade();if(fade)tableDirty=true;}
+    /* the shelf is a still picture, which a browser may throw away, so it is drawn again every second */
+    if(tableDirty||fade||time-tableAt>1){tableAt=time;renderTable();drawFade();if(fade)tableDirty=true;}
     return;
   }
   if(dirty)updateProfile();
@@ -2987,7 +2988,7 @@ function frame(now){
   pace(raw,now);
   render();
 }
-function start(){if(!raf&&!lost&&!document.hidden){last=null;raf=requestAnimationFrame(frame);}}
+function start(){if(!raf&&!lost&&!document.hidden){last=null;tableDirty=true;raf=requestAnimationFrame(frame);}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){stop();drag=null;grab=hold_=null;}else start();
