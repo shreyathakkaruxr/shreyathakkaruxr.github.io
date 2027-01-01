@@ -414,6 +414,34 @@ footer .bowl{display:inline-grid;place-items:center;width:40px;height:40px;margi
 footer .bowl:hover{color:#9c4f38}
 footer .bowl:focus-visible{outline:2px solid var(--accent);outline-offset:0}
 @media(min-width:1000px){.toc{top:168px;margin-top:176px}}
+
+/* Selected link in orange, everywhere */
+:root{--on:#cf450e}
+nav .links [aria-current],nav .links a.on,nav .links [aria-current]:hover{color:var(--on);font-weight:400}
+footer .bowl:hover{color:var(--on)}
+/* Tighter 12-column grid: 2 columns for links, 10 for content, 16px gaps */
+@media(min-width:1000px){
+  .wrap,.fgrid{max-width:1180px}
+  .wrap{column-gap:16px}
+  .wrap>nav:first-child>a:first-child,nav .links{grid-column:1/span 2}
+  nav .links a{white-space:nowrap}
+  .fgrid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px}
+  .fgrid>:nth-child(1){grid-column:span 2}.fgrid>:nth-child(2){grid-column:span 4}.fgrid>:nth-child(n+3){grid-column:span 3}
+}
+@media(min-width:1000px) and (max-width:1119px){nav .links{font-size:14px}}
+.toc a.on,.toc a.tsub.on{color:var(--on)}.toc a.on::before{background:var(--on)}
+@media(min-width:1000px){
+  .wrap>*,.lmain{grid-column:3/-1}.toc{grid-column:1/span 2}
+  .lay::before{grid-column:1/-1}
+  .meta,.why,.cons,.moves:not(.four),.scnX,.trio,.dsteps.ds3,.facts4.f3{grid-template-columns:repeat(10,minmax(0,1fr))!important;column-gap:16px!important}
+  .meta>*,.why>*,.cons>*,.moves:not(.four)>*,.scnX>*,.trio>*,.dsteps.ds3>*,.facts4.f3>*{grid-column:span 3}
+  .meta>:nth-child(3n+1),.why>:nth-child(3n+1),.cons>:nth-child(3n+1),.moves:not(.four)>:nth-child(3n+1),.scnX>:nth-child(3n+1),.trio>:nth-child(3n+1),.dsteps.ds3>:nth-child(3n+1),.facts4.f3>:nth-child(3n+1){grid-column:span 4}
+  .stats,.tiers,.afgrid,.irow,.ihd,.gal,.hzgrid,.pair2{column-gap:16px!important}
+  .dpair:not(.dtri),.alsos,.scn.scn4,.hzwrap{grid-template-columns:repeat(10,minmax(0,1fr))!important;column-gap:16px!important}
+  .dpair:not(.dtri)>:nth-child(odd),.hzwrap>:nth-child(odd){grid-column:span 4}
+  .dpair:not(.dtri)>:nth-child(even),.hzwrap>:nth-child(even){grid-column:span 6}
+  .alsos>*,.alsos>:nth-child(odd),.alsos>:nth-child(even),.scn.scn4>:nth-child(odd),.scn.scn4>:nth-child(even){grid-column:span 5}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">

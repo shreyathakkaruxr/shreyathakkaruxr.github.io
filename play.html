@@ -356,11 +356,35 @@ footer .sig{display:flex;justify-content:center;align-items:center;gap:8px}
 footer .bowl{display:inline-grid;place-items:center;width:40px;height:40px;margin:-4px 0;color:#4a4d55;border-radius:8px}
 footer .bowl:hover{color:#9c4f38}
 footer .bowl:focus-visible{outline:2px solid var(--accent);outline-offset:0}
+
+/* Selected link in orange, everywhere */
+:root{--on:#cf450e}
+nav .links [aria-current],nav .links a.on,nav .links [aria-current]:hover{color:var(--on);font-weight:400}
+footer .bowl:hover{color:var(--on)}
+/* Tighter 12-column grid: 2 columns for links, 10 for content, 16px gaps */
+@media(min-width:1000px){
+  .wrap,.fgrid{max-width:1180px}
+  .wrap{column-gap:16px}
+  .wrap>nav:first-child>a:first-child,nav .links{grid-column:1/span 2}
+  nav .links a{white-space:nowrap}
+  .fgrid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:16px}
+  .fgrid>:nth-child(1){grid-column:span 2}.fgrid>:nth-child(2){grid-column:span 4}.fgrid>:nth-child(n+3){grid-column:span 3}
+}
+@media(min-width:1000px) and (max-width:1119px){nav .links{font-size:14px}}
+@media(min-width:720px){#trust img{object-position:50% 100%}}
+@media(min-width:1000px){
+  header,section#work,section#indep{grid-column:3/-1}
+  section#work::before{left:calc((100% + 16px)/-5)}
+  .duo{grid-template-columns:repeat(10,minmax(0,1fr));gap:32px 16px}
+  #laundry,#pottery{grid-column:1/span 6}#cleaning{grid-column:7/span 4}
+  #aiuxr,#learning{grid-column:1/span 4}#impact,#trust{grid-column:5/span 6}
+  .duo img{height:208px}
+}
+@media(min-width:1200px){.duo img{height:240px}}
 @media(min-width:720px) and (max-width:999px){header{min-height:347px;align-items:flex-start}}
 @media(min-width:720px) and (max-width:999px){#pottery{grid-column:span 7}}
-@media(min-width:1000px){#pottery{grid-column:1/span 4}}
 
-@media(min-width:1000px){nav .links [aria-current]{color:var(--ink);font-weight:500}}
+
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
