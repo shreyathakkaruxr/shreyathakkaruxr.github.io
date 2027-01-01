@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ffffff;--ink:#1d1d1f;--muted:#6e6e73;--hair:#e5e5ea;--accent:#041e42;
   --sand:#63768f;--sage:#6f7f62;--clay:#a0684a;--navy:#041e42}
@@ -129,7 +129,7 @@ section#indep .card:nth-child(1) .thumb{background:#f6eee9}
 
 .card .status.pill{color:#8a4f4a;background:#fdf7f6}.card:hover .status.pill{background:#f8ecea}
 
-footer .sig span{font-family:'Mrs Saint Delafield',cursive;font-size:14px;line-height:1.8;color:#1d1d1f;display:inline-block;transform:rotate(-1deg);margin-top:4px}
+footer .sig span{font-family:'Nothing You Could Do',cursive;font-size:14px;line-height:1.8;color:#1d1d1f;display:inline-block;transform:rotate(-1deg);margin-top:4px}
 /* Card hover: soft lime highlighter sweeps behind the title; no lift, no shadow */
 .card:hover{transform:none;box-shadow:none;border-color:#f2f2f5}
 .card h3 .t{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2024%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M3%2015c18-4%2040-6%2064-6.5%2030-.6%2058%20.4%2086-.6%2014-.5%2030-2%2044-1.4l-1%208.2c-16-.4-30%20.9-46%201.5-26%201-56%20.3-84%20.9-22%20.5-43%202.2-62%204.6z%22%20fill%3D%22%23dcf26a%22/%3E%3Cpath%20d%3D%22M6%2010.5c22-2%2052-3%2086-3%2030%200%2066%20.8%20100%20.2%22%20stroke%3D%22%23dcf26a%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:0 100%;background-size:0% 12px;transition:background-size .5s ease-out;padding:0 2px 7px;margin:0 -2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -155,7 +155,7 @@ section#indep{margin-top:80px}
 header .hero{flex:1;min-width:0}header .intro{position:relative;padding-bottom:77px}
 .lede.l2{font-size:17px;line-height:1.5;letter-spacing:-.01em;font-weight:400;color:var(--muted);max-width:640px;margin:0}
 .l2 .em{position:relative;display:inline-block;font-weight:500;color:var(--ink)}
-.note{position:absolute;left:44px;top:calc(100% + 28px);width:max-content;font-family:'Mrs Saint Delafield',cursive;font-weight:400;font-size:28px;line-height:1.2;color:#6f8a10;letter-spacing:0;white-space:nowrap;text-align:left;pointer-events:none}
+.note{position:absolute;left:44px;top:calc(100% + 28px);width:max-content;font-family:'Nothing You Could Do',cursive;font-weight:400;font-size:28px;line-height:1.2;color:#6f8a10;letter-spacing:0;white-space:nowrap;text-align:left;pointer-events:none}
 .note svg{position:absolute;left:-21px;top:-21px;width:22px;height:30px;overflow:visible;transform:scaleY(-1)}
 .marrow{display:none}.mbr{display:none}
 @media(min-width:721px){.note{left:190px;top:calc(100% + 44px)}.note svg{top:-44px;height:50px}}
@@ -300,6 +300,56 @@ section#indep{margin-top:40px}
   nav .links a.on{color:var(--ink);font-weight:500}
   .fgrid{grid-template-columns:168px repeat(3,minmax(0,1fr))}
 }
+
+/* One 12-column grid on every page: 24px gaps, 3 columns for the side links, 9 for content.
+   Vertical rhythm: 40px above every divider, 24px below it, 16px from a title to its content. */
+@media(min-width:1000px){
+  .wrap,.fgrid{max-width:1280px}
+  .wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .wrap>nav:first-child>a:first-child{grid-column:1/span 3;padding-top:64px}
+  nav .links{grid-column:1/span 3;top:-7px;gap:8px;padding-top:24px}
+  .fgrid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;padding-top:24px}
+  footer{padding-top:40px}
+  header{grid-column:4/-1;padding-top:64px;min-height:336px}
+  section#work,section#indep{grid-column:4/-1;padding-top:24px}
+  section#work::before{left:calc((100% + 24px)/-3)}
+  section#indep{margin-top:40px}
+  .duo{grid-template-columns:repeat(9,minmax(0,1fr));gap:40px 24px}
+  #laundry,#impact,#trust{grid-column:span 5}
+  #cleaning,#aiuxr,#learning{grid-column:span 4}
+  .duo .story .tx{padding-top:12px}
+}
+
+/* Type scale: 44 page title, 17 titles and lead text, 15 text and small headings, 13 labels and captions.
+   Row grid: every line height and gap is a multiple of 8px (24px lines, 16px for 13px text). */
+body{line-height:24px}
+/* One fine pen handwriting for the intro note, footer line and photo labels */
+footer .sig span{font-size:19px;line-height:32px;filter:none}
+footer{line-height:16px}.hs-nav .hs-hint{line-height:16px}
+nav .links a,nav>a:first-child{line-height:24px!important}
+.fgrid dt{font-size:13px;line-height:16px;margin:0 0 8px}.fgrid dd{font-size:15px;line-height:24px}
+.hname{font-size:17px;line-height:24px;margin:0 0 8px}.lede.l2{font-size:17px;line-height:24px}
+.selw{font-size:17px;line-height:24px;margin:0 0 16px}.selw span{font-size:15px;line-height:24px;margin:0}
+.duo .story h3{font-size:15px;line-height:24px;margin:0}.duo .story p{font-size:15px;line-height:24px}
+.story .meta{line-height:16px;height:24px;margin-top:8px}.story .meta:not(.talk){padding:4px 0}
+.duo .story .tx{padding-top:8px}
+@media(min-width:1000px){
+  nav .links{top:-8px}
+  .fgrid{padding-top:24px;margin-bottom:48px}
+  footer{padding:40px 0 24px}
+}
+@media(min-width:1000px){
+  section#indep{padding-top:23px}
+  .duo .story .tx{padding-top:8px}
+  .duo{row-gap:40px}
+  .duo img{height:184px}
+  #laundry{grid-column:1/span 4}#cleaning{grid-column:5/span 3}
+  #aiuxr,#learning{grid-column:1/span 3}#impact,#trust{grid-column:4/span 4}
+}
+@media(min-width:1200px){.duo img{height:216px}}
+/* note beside the intro: fine pen handwriting */
+.note{font-size:16px;line-height:24px;color:#5f7a0c;letter-spacing:0}
+@media(min-width:721px){.note{top:calc(100% + 40px)}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -324,28 +374,24 @@ section#indep{margin-top:40px}
         <img src="images/laundry-room-wide.jpg?v=20" width="960" height="540" alt="Laundry room with a stacked washer and dryer beside deep red cabinets">
         <div class="tx">
           <h3>Shaping <span class="nb">next-gen</span> connected laundry <span class="kd">Connected appliances</span></h3>
-          <p>One interaction language across washer, dryer, and app in 16 weeks.</p>
         </div>
       </a>
       <a class="story" id="cleaning" href="projects/home-cleaning.html">
         <img src="images/work-robot-vacuum.jpg?v=20" width="464" height="452" alt="Robot vacuum cleaning crumbs from a wooden floor">
         <div class="tx">
           <h3>Designing for <span class="nb">health-driven</span> cleaning <span class="kd">Generative research</span></h3>
-          <p>In-home studies that guided product priorities across the cleaning range.</p>
         </div>
       </a>
       <a class="story" id="aiuxr" href="projects/ai-x-uxr.html">
         <img src="images/card-aiux.jpg?v=20" width="1600" height="924" alt="Paper flowers growing from a white base, with small labels for research steps">
         <div class="tx">
           <h3>Scaling AI in UX research <span class="kd">Research practice</span></h3>
-          <p>Shared AI workflows for research teams across 4&nbsp;business units.</p>
         </div>
       </a>
       <a class="story" id="impact" href="projects/research-impact.html">
         <img src="images/card-impact-paper.jpg?v=20" width="960" height="540" alt="Paper timeline with leaves growing along it from signal to outcome">
         <div class="tx">
           <h3>Making research impact visible <span class="kd">Research ops</span></h3>
-          <p>Tracking how 10+ studies shaped product and design decisions.</p>
         </div>
       </a>
     </div>
@@ -357,7 +403,6 @@ section#indep{margin-top:40px}
         <img src="images/card-learning-2045.jpg?v=20" width="1218" height="683" alt="Learners working around a shared table with a small yellow robot in a plant-filled studio">
         <div class="tx">
           <h3>Learning with AI in 2045 <span class="kd">Education</span></h3>
-          <p>Imagining embodied AI beyond chatbots.</p>
           <span class="meta talk"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>SXSW EDU, March 2027</span>
         </div>
       </a>
@@ -365,7 +410,6 @@ section#indep{margin-top:40px}
         <img src="images/card-trust-v2.jpg?v=20" width="1600" height="887" alt="Paper illustration of a person looking at generative AI through layered lenses, between over-trust and under-trust">
         <div class="tx">
           <h3>Calibrating trust in AI <span class="kd">Human-AI interaction</span></h3>
-          <p>What trust is, how it feels, and what’s at risk.</p>
           <span class="meta">Research in progress</span>
         </div>
       </a>

@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 .hero{margin:40px 0 56px}
 .sep{border:0;border-top:1px solid var(--hair);margin:0 0 56px}
@@ -192,7 +192,7 @@ header.top .lede{margin:0;max-width:none}
 .lmain .ap,.lmain .disc{scroll-margin-top:84px}
 @media(max-width:999px){.lay{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.lmain .ap:first-child{border-top:0}}
 
-footer .sig span{font-family:'Mrs Saint Delafield',cursive;font-size:14px;line-height:1.8;color:#1d1d1f;display:inline-block;transform:rotate(-1deg);margin-top:4px}
+footer .sig span{font-family:'Nothing You Could Do',cursive;font-size:14px;line-height:1.8;color:#1d1d1f;display:inline-block;transform:rotate(-1deg);margin-top:4px}
 .fgrid{max-width:1180px;margin:0 auto 40px;padding:24px 32px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left;position:relative}.fgrid::before{content:"";position:absolute;top:0;left:32px;right:32px;border-top:1px solid var(--hair)}.fgrid dt{font-size:13px;font-weight:400;color:var(--muted);margin:0 0 4px}.fgrid dd{margin:0;color:var(--ink);font-size:15px}.fgrid a{color:var(--ink);text-decoration:none}.fgrid a:hover{color:var(--muted)}@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr;row-gap:20px;padding:24px 16px 0}.fgrid::before{left:16px;right:16px}}
 /* Footer signature: room above it, and light pen-ink strokes (with ink pooling darker and lighter along the line) */
 .fgrid{margin-bottom:48px}
@@ -219,6 +219,89 @@ footer .sig span{font-size:31px;line-height:1.2;color:#4a4d55;margin-top:0;-webk
   .lmain{grid-column:2;grid-row:2;min-width:0}
   .pnav::before,.pnav::after{display:none}
   .lmain .ap{scroll-margin-top:0}.lmain .disc{scroll-margin-top:32px}
+}
+
+/* One 12-column grid on every page: 24px gaps, 3 columns for the side links, 9 for content.
+   Vertical rhythm: 40px above every divider, 24px below it, 16px from a title to its content. */
+@media(min-width:1000px){
+  .wrap,.fgrid{max-width:1280px}
+  .wrap{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .wrap>nav:first-child>a:first-child{grid-column:1/span 3;padding-top:64px}
+  nav .links{grid-column:1/span 3;top:-7px;gap:8px;padding-top:24px}
+  .fgrid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;padding-top:24px}
+  footer{padding-top:40px}
+  .wrap>*{grid-column:4/-1}
+  header.top{padding:68px 0 0;min-height:336px}
+  .toc{grid-column:1/span 3;top:132px;margin-top:163px}
+  .lmain{grid-column:4/-1}
+  .lmain .ap,.lmain .ap:has(.motion){padding:24px 0 40px}
+  .lmain .disc{scroll-margin-top:24px}
+  .pnav{padding-top:24px}
+  .meta,.why,.cons,.moves,.scnX,.scn,.stats,.tiers,.facts4,.trio,.afgrid,.irow,.ihd,.dsteps,.gal{column-gap:24px!important}
+  .dpair:not(.dtri),.alsos,.scn.scn4,.hzwrap{grid-template-columns:repeat(9,minmax(0,1fr));column-gap:24px}
+  .dpair:not(.dtri)>:nth-child(odd),.hzwrap>:nth-child(odd){grid-column:span 4}
+  .dpair:not(.dtri)>:nth-child(even),.hzwrap>:nth-child(even){grid-column:span 5}
+  .alsos>:nth-child(odd),.scn.scn4>:nth-child(odd){grid-column:span 5}
+  .alsos>:nth-child(even),.scn.scn4>:nth-child(even){grid-column:span 4}
+  .pair2,.hzgrid{column-gap:24px!important}
+}
+
+/* Type scale: 44 page title, 17 titles and lead text, 15 text and small headings, 13 labels and captions.
+   Row grid: every line height and gap is a multiple of 8px (24px lines, 16px for 13px text). */
+body{line-height:24px}
+/* One fine pen handwriting for the intro note, footer line and photo labels */
+footer .sig span{font-size:19px;line-height:32px;filter:none}
+footer{line-height:16px}.hs-nav .hs-hint{line-height:16px}
+nav .links a,nav>a:first-child{line-height:24px!important}
+.fgrid dt{font-size:13px;line-height:16px;margin:0 0 8px}.fgrid dd{font-size:15px;line-height:24px}
+header.top .eyebrow{font-size:15px;line-height:24px;margin:0 0 8px}
+header.top h1{font-size:44px;line-height:48px;margin:0 0 8px}
+header.top .lede{font-size:17px;line-height:24px}
+.ap .aph,.disc h3,.col2 h3,.afh{font-size:17px;line-height:24px}
+.col h3{font-size:15px;line-height:24px}
+.apb>.apl,.apb .apl,.dq,.cbody,.rmap summary,.afq{font-size:17px;line-height:24px}
+.why b,.cons b,.moves b,.scn b,.alsos b{font-size:15px;line-height:24px;margin:0}
+.why span,.cons span,.moves span,.scn span,.alsos span{font-size:15px;line-height:24px}
+.toc a,.toc a.tsub{font-size:13px;line-height:16px;padding-top:4px;padding-bottom:4px}
+.pnav a,.pnav b{font-size:15px;line-height:24px}.pnav small{font-size:13px;line-height:16px}
+/* 17 lead text */
+.meta dd,.mlead,.dq,.disc .dq,.col2 .dq,.col2 .cbody,.af h4,.af .afq{font-size:17px;line-height:24px}
+.alsos b{font-size:15px}
+/* 17 section titles */
+.disc h3,.col2 h3,.also2 .afh{font-size:17px;line-height:24px}
+.flow .col h2,.flow .col h3{font-size:15px;line-height:24px}
+main.hc .col2 h3,main.hc .col2 h3.q{font-size:17px;line-height:24px;margin:0 0 8px}main.hc .col2 .cbody{font-size:17px;line-height:24px}main.hc .af h4{font-size:15px;line-height:24px}main.hc .af .afl{font-size:15px;line-height:24px}main.hc .srcnote{font-size:13px;line-height:16px;margin:0}.qs3 li b{font-size:15px}
+/* 15 text */
+.dsteps dd,.facts4 dd,.idesc,.isub li,.af li,.afl,.hzc dd,.hzc .m,.tnext,.flow .but,.qs li,.qs3 li,.qs3 li span,.ux li span.disc,.ux li b,.mt b,.log li b,.log .when,.pill span,.legend b{font-size:15px;line-height:24px}
+.af ul,.isub{font-size:15px;line-height:24px}
+/* 13 labels, captions and credits */
+.meta dt,.dsteps dt,.hzc dt,.facts4 dt,h3.sub,.sub,.alsoh,.dnum,.itag,.ihd span{font-size:13px;line-height:16px;margin-bottom:8px}
+h3.sub,.sub,.alsoh{margin-bottom:16px}
+figcaption,.shot figcaption,.gal figcaption,.arts figcaption,figcaption .conf,.tcap,.afeg,.credit,.srcnote,.motion,.hs-hint,.bvnote,.cite,.pitnote,.hzhint,.detail,.when,.flow .when,.rules li,.repeat,.mt span,.log li span,.doc .t,.doc small,.cur i,.step b,.step{font-size:13px;line-height:16px}
+.credit a,.when b,.repeat b{line-height:16px;font-size:13px}
+figcaption,.dcell figcaption,.dimg figcaption,.dfig figcaption,.shot figcaption{margin-top:8px}
+#approach .trio li .mlabel i,.dco .callout text,.hc-co .callout text{font-size:19px}@media(max-width:720px){.callout text,.mlabel i{font-size:19px!important}}
+/* gaps, all multiples of 8 */
+.dsteps div{padding-top:15px}.hzc{padding-top:15px}.tnext{margin-top:32px;padding-top:15px}
+.motion{margin-top:24px;padding:3px 10px}.repeat{margin-top:24px;padding:15px 0 8px}
+.disc h3{margin-bottom:16px}.disc .dq{margin:0 0 48px}.disc h3 + .dpair{margin-top:24px}
+.col2 h3{margin:0 0 8px}.col2 .dq{margin:0 0 24px}.col2 .cbody{margin:0 0 24px}.pair2{margin:40px 0}.also2{margin-bottom:40px}
+.alsos div{padding:16px 24px}.also{margin-top:32px}
+.inum{margin-bottom:8px}.isub li,.af li{margin-bottom:0}.af img{margin-bottom:16px}
+.hzc dd{padding:0 6px}.hzc dd+dd{margin-top:8px}.hzc .m{margin-bottom:16px}.hzc h3{font-size:15px;line-height:24px;margin-bottom:0}
+@media(min-width:1000px){
+  nav .links{top:-8px}
+  .fgrid{padding-top:24px;margin-bottom:48px}
+  footer{padding:40px 0 24px}
+}
+@media(min-width:1000px){
+  header.top{padding-top:64px}
+  .lmain .ap,.lmain .ap:has(.motion){padding:23px 0 40px}
+  .lmain .ap:first-child{padding-top:24px}
+  .toc{top:136px;margin-top:144px}
+  .pnav{padding-top:23px;margin-bottom:0}.pnav .arw{width:56px;height:56px}
+  .dpair-app .dcell>.dbox,.dpair-app .dcell>img,.dpair-app .dcell .rs,.dpair-app .dcell>div{height:280px!important;aspect-ratio:auto!important}.dpair-app .appbox img{object-fit:cover!important}
+  .disc + .disc{margin-top:40px;padding-top:23px}
 }
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -332,6 +415,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 links.forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}));})();
 </script>
 <script src="../hscroll.js" defer></script>
+<script src="../rows.js" defer></script>
 <script>(()=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});const t=()=>document.querySelectorAll(".fgrid .lt").forEach(e=>e.textContent=f.format(new Date())+" PT");t();setInterval(t,30000);document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())})()</script>
 <script src="../footer.js?v=2" defer></script>
 </body>
