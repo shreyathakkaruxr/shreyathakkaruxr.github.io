@@ -208,7 +208,7 @@ section#indep{margin-top:64px;border-top:1px solid var(--hair);padding-top:32px}
 .story p{margin:0;color:var(--muted);font-size:15px;line-height:1.45;max-width:44ch;text-wrap:pretty}
 .story .kind{margin:0 0 8px;font-size:13px}
 .story .tx{padding-top:16px}
-#cleaning img{object-position:50% 72%}
+#cleaning img{object-position:50% 50%}
 .story .meta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--muted)}
 .story .meta.talk{padding:4px 10px;border-radius:8px;background:#fdf7f6;color:#8a4f4a}
 .story:focus-visible,.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
@@ -391,6 +391,11 @@ nav .links [aria-current],nav .links a.on,nav .links [aria-current]:hover{color:
 .pill:focus-visible{outline-color:var(--ink)}
 .contact a{color:var(--ink)}
 footer .bowl:hover{color:var(--ink);background:var(--lime-soft)}
+nav>a,nav .links a,nav .links a.on{font-size:15px!important}
+@media(min-width:1000px) and (max-width:1119px){nav .links a{letter-spacing:-.025em}}
+/* Homepage intro: name, menu, intro and note share one size; nothing bold */
+.intro .hname,.intro .lede.l2,.intro .lede.l2 .em,.note{font-size:15px;line-height:24px}
+.intro .hname,.intro .hname .role{font-weight:400}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -418,7 +423,7 @@ footer .bowl:hover{color:var(--ink);background:var(--lime-soft)}
         </div>
       </a>
       <a class="story" id="cleaning" href="projects/home-cleaning.html">
-        <img src="images/work-robot-vacuum.jpg?v=20" width="464" height="452" alt="Robot vacuum cleaning crumbs from a wooden floor">
+        <img src="images/card-cleaning.jpg?v=2" width="1080" height="710" alt="Robot vacuum cleaning crumbs from a wooden floor beside an ochre rug">
         <div class="tx">
           <h3>Designing for <span class="nb">health-driven</span> cleaning <span class="kd">Generative research</span></h3>
         </div>
