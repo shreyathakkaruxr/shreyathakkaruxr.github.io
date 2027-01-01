@@ -123,7 +123,12 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 #no{position:fixed;left:20px;right:20px;top:45%;margin:0;text-align:center;font-size:16px;line-height:1.5}
 @media (prefers-reduced-transparency:reduce){:root{--glass:var(--solid)}}
 @media (prefers-contrast:more){:root{--glass:#fff;--ink2:#1d1d1f;--ink3:#6e6e73}}
-@media (prefers-reduced-motion:reduce){#row button{animation:none}button,.pill{transition:none}button:active{transform:none}}
+#nameNote{grid-column:1/-1;margin:0;padding:2px 8px 8px;font-size:14px;line-height:19px;font-weight:600;color:#b3201a;text-align:left}
+#nameNote:not([hidden]){display:block}
+#maker.need input{box-shadow:0 0 0 2px #b3201a!important;outline:none}
+.shake{animation:shake .5s linear}
+@keyframes shake{0%,100%{transform:none}12%,37%,62%{transform:translateX(-7px)}25%,50%,75%{transform:translateX(7px)}88%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}#row button{animation:none}button,.pill{transition:none}button:active{transform:none}}
 #back{position:fixed;z-index:3;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 14px 0 10px;border-radius:4px;font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 #back:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 @media (max-width:699px){#back{height:38px}#steps{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}#by{top:calc(max(12px,env(safe-area-inset-top)) + 98px)}}
@@ -136,7 +141,7 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 <div id="ui">
 <div id="picker" class="panel glass"><div id="tabs" class="seg" role="group" aria-label="Kinds of shape"></div><div id="shapes" class="set" role="group" aria-label="Shapes"></div>
 <div id="moods" role="group" aria-label="Mood" hidden></div>
-<div id="plants" role="group" aria-label="Leaves and flowers to press in" hidden><label id="maker"><span>Your name</span><input type="text" id="mark" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Pressed near the foot"></label>
+<div id="plants" role="group" aria-label="Leaves and flowers to press in" hidden><label id="maker"><span>Your name</span><input type="text" id="mark" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Pressed near the foot" aria-describedby="nameNote"></label><p id="nameNote" role="alert" hidden></p>
 <div class="set" id="plantSet"></div>
 <div id="size"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5M12 18C4 15 5 7 12 2c7 5 8 13 0 16z"/></svg><input type="range" id="leafSize" min="40" max="190" step="1" value="100" aria-label="Leaf size"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5M12 18C4 15 5 7 12 2c7 5 8 13 0 16z"/></svg></div></div></div>
 <div id="posies" class="panel glass" role="group" aria-label="Flowers" hidden><div class="set" id="posySet"></div></div>
@@ -2560,16 +2565,22 @@ sizeUI();
 var markEl=$('mark');
 function markUI(){markEl.placeholder=cleanMark(names.me)||'Pressed near the foot';if(document.activeElement!==markEl)markEl.value=mark;}
 markEl.addEventListener('input',function(){
-  mark=cleanMark(markEl.value);shape.mark=mark;dirty=true;
+  mark=cleanMark(markEl.value);shape.mark=mark;dirty=true;if(mark)nameNote(false);
   try{localStorage.setItem('potters-wheel-mark',mark);}catch(e){}
   if(myMark())pressUI();
 });
 markEl.addEventListener('blur',markUI);
+/* red note under the name box. It shakes each time someone tries to go on without a name */
+function nameNote(on){
+  var n=$('nameNote'),m=$('maker');n.hidden=!on;m.classList.toggle('need',on);if(!on)return;
+  n.textContent='Add your name to put your pot on the shelf';
+  [n,m].forEach(function(e){e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});
+  try{if(navigator.vibrate&&!mq.matches)navigator.vibrate([60,50,60]);}catch(e){}
+}
 function needName(){
   if(myMark())return false;
   if(state==='throw')enterStep(1);
-  hint.hidden=false;hint.style.opacity='';hint.textContent='Add your name first. It is pressed near the foot';
-  markEl.focus();return true;
+  nameNote(true);markEl.focus();return true;
 }
 /* turn the piece so the name faces you */
 function faceName(){
