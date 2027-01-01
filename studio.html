@@ -103,9 +103,6 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 #no{position:fixed;left:20px;right:20px;top:45%;margin:0;text-align:center;font-size:16px;line-height:1.5}
 #back{position:fixed;z-index:3;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 14px 0 10px;border-radius:4px;font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 #back:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
-#by{position:fixed;z-index:1;right:16px;bottom:14px;margin:0;padding:6px 10px;border-radius:4px;font-size:13px;line-height:16px;color:var(--ink);pointer-events:none}
-body:has(#tiles:not([hidden])) #by{visibility:hidden}
-@media (max-width:999px){#by{display:none}}
 @media (max-width:699px){#back{height:38px}#steps{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}}
 @media (prefers-reduced-transparency:reduce){:root{--glass:var(--solid)}}
 @media (prefers-contrast:more){:root{--glass:#fff;--ink2:#1d1d1f;--ink3:#6e6e73}}
@@ -115,7 +112,6 @@ body:has(#tiles:not([hidden])) #by{visibility:hidden}
 <body>
 <canvas id="c" tabindex="0" aria-label="A pot on a potter's wheel. Drag the clay, or use up and down to choose a height, left and right to squeeze or swell, shift with up or down to pull or press."></canvas>
 <a id="back" class="glass" href="play.html"><svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scale(.75)"><path d="M7.5 1.5l-6 6 6 6"/></svg>Play</a>
-<p id="by" class="glass">Inspired by “Morning at the wheel” by @grace</p>
 <nav id="steps" class="seg glass" aria-label="Making steps"></nav>
 <div id="ui">
 <div id="picker" class="panel glass"><div id="tabs" class="seg" role="group" aria-label="Kinds of shape"></div><div id="shapes" class="set" role="group" aria-label="Shapes"></div>

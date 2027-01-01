@@ -405,7 +405,7 @@ nav>a,nav .links a,nav .links a.on{font-size:15px!important}
 <div class="wrap">
   <nav>
     <a href="./" aria-current="page">Shreya Thakkar</a>
-    <div class="links"><a href="./#work">Work</a><a href="./#indep">Independent research</a><a href="play.html">Play</a><a href="about.html">About</a></div>
+    <div class="links"><a class="on" href="./#work" aria-current="page">Work</a><a href="play.html">Play</a><a href="about.html">About</a></div>
   </nav>
 
   <header>
@@ -486,10 +486,6 @@ draw();addEventListener('resize',draw);const l2=document.querySelector('.intro .
 let busy=false;r.addEventListener('mouseenter',()=>{if(busy)return;busy=true;r.style.animation='none';void r.offsetWidth;r.style.animation='sweep 1.2s cubic-bezier(.2,0,0,1) both';setTimeout(()=>busy=false,1200)})})();
 </script>
 <script>
-/* Side links: mark the section being read */
-(()=>{const L=[['work','a[href="./#work"]'],['indep','a[href="./#indep"]']].map(([i,q])=>[document.getElementById(i),document.querySelector('nav .links '+q)]);
-function up(){const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;let c=0;if(end||L[1][0].getBoundingClientRect().top<innerHeight*.4)c=1;L.forEach(([,a],i)=>{a.classList.toggle('on',i===c);i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
-addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})();
 </script>
 <script src="hscroll.js" defer></script>
 <script>(()=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});const t=()=>document.querySelectorAll(".fgrid .lt").forEach(e=>e.textContent=f.format(new Date())+" PT");t();setInterval(t,30000);document.querySelectorAll(".yr").forEach(e=>e.textContent=new Date().getFullYear())})()</script>
