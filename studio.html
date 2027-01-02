@@ -2138,56 +2138,53 @@ function nameMaker(p){
     if(now===p&&r[p.by]&&r[p.by].name)el.textContent='Made by '+r[p.by].name.slice(0,60);
   });
 }
-/* colour families, one after another: whites, sands, greens and blues, darks */
-var FAMILY=[0,0,1,1,2,2,1,2,3,3];
+/* the rule for every shelf: light to dark, left to right and top to bottom.
+   porcelain, ivory, blush, mist, sand, sage, terracotta, lagoon, umber, ink */
+var SHADE=[0,1,2,4,3,5,6,7,8,9];
 function layRows(s,wide,n){
-  var groups=[],rows=[];
-  function wide_(g){var w=0;g.forEach(function(p){w+=p.w;});return w;}
+  var W_=[],N=pieces.length,i,k,a,best,cut;
   pieces.forEach(function(p){
-    var f=FAMILY[p.d.glaze],g=groups[groups.length-1];
     p.s=s;p.fit=1;
     /* trim the stems until they clear the board above */
     var o=stems(p.d,1),room=SP-.34;
     while(o.top*s>room&&p.fit>.3){p.fit-=.04;o=stems(p.d,p.fit);}
     p.lx=Math.max(p.d.maxR*1.07,-o.left*.92)*s+.08;p.rx=Math.max(p.d.maxR*1.07,o.right*.92)*s+.08;p.w=p.lx+p.rx;
-    if(!g||FAMILY[g[0].d.glaze]!==f)groups.push(g=[]);
-    g.push(p);
+    W_.push(p.w);
   });
-  /* more colours than shelves: neighbours that need least room share one */
-  while(groups.length>n){
-    var at=0,lo=1e9;
-    for(var i=0;i<groups.length-1;i++){var w=wide_(groups[i])+wide_(groups[i+1]);if(w<lo){lo=w;at=i;}}
-    groups.splice(at,2,groups[at].concat(groups[at+1]));
+  /* the order is fixed, so the only choice is where each board ends. Keep them evenly filled */
+  n=Math.max(1,Math.min(n,Math.ceil(N/2)));
+  best=[[0]];cut=[];
+  for(i=1;i<=N;i++)best[0][i]=1e9;
+  for(k=1;k<=n;k++){
+    best[k]=[1e9];cut[k]=[];
+    for(i=1;i<=N;i++){
+      best[k][i]=1e9;var w=0;
+      for(a=i-1;a>=0;a--){w+=W_[a];var c=best[k-1][a]+w*w+(w>wide?1e6*(w-wide):0);if(c<best[k][i]){best[k][i]=c;cut[k][i]=a;}}
+    }
   }
-  groups.forEach(function(g){
-    var row=null,used=0,last=-1;
-    g.forEach(function(p){
-      var f=FAMILY[p.d.glaze],gap=row&&f!==last?.6:0;
-      if(!row||used+gap+p.w>wide){row=[];rows.push(row);used=0;gap=0;}
-      p.gap=gap;row.push(p);used+=gap+p.w;last=f;
-    });
-  });
+  var rows=[];for(i=N,k=n;k>0&&i>0;k--){a=cut[k][i];rows.unshift(pieces.slice(a,i));i=a;}
+  rows.fits=rows.every(function(r){return r.reduce(function(t,p){return t+p.w;},0)<=wide;});
   return rows;
 }
 function setTableCam(){
   var asp=W/Hpx,held=pieces[sel],kinds={};
-  pieces.forEach(function(p){kinds[FAMILY[p.d.glaze]]=1;});
+  pieces.forEach(function(p){kinds[p.d.glaze]=1;});
   var n=asp<.75?4:asp<1.2?3:clamp(Object.keys(kinds).length,2,3);
-  pieces.sort(function(a,b){return FAMILY[a.d.glaze]-FAMILY[b.d.glaze]||a.d.glaze-b.d.glaze||b.d.H-a.d.H;});
+  pieces.sort(function(a,b){return SHADE[a.d.glaze]-SHADE[b.d.glaze]||b.d.H-a.d.H||a.t-b.t;});
   sel=held?pieces.indexOf(held):-1;
   camT=shelfCam(asp,n);
   var wide=2*TAN*asp*(camT.d-1)-.3,rows=null,s,big=1.02;
   pieces.forEach(function(p){big=Math.min(big,(SP-.34)/(p.d.H+Math.min(.95,stems(p.d,1).top-p.d.H)));});
   for(s=big;s>.3;s-=.03){
-    rows=layRows(s,wide,n);if(rows.length<=n)break;
+    rows=layRows(s,wide,n);if(rows.fits)break;
   }
   /* fewer rows than shelves: leave the top one clear rather than the middle */
   var skip=Math.floor((n-rows.length)/2);
   rows.forEach(function(row,i){
-    var sum=0;row.forEach(function(p){sum+=p.w+p.gap;});
+    var sum=0;row.forEach(function(p){sum+=p.w;});
     var extra=Math.min(.55,(wide-sum)/(row.length+1)),x=-(sum+extra*(row.length-1))/2;
     row.forEach(function(p,j){
-      x+=p.gap;p.x=x+p.lx;p.y=(n-1-skip-i)*SP;p.z=j%2?-.1:.06;x+=p.w+extra;
+      p.x=x+p.lx;p.y=(n-1-skip-i)*SP;p.z=j%2?-.1:.06;x+=p.w+extra;
     });
   });
   var half=2.2,hv=TAN*asp*(camT.d+1.45);
