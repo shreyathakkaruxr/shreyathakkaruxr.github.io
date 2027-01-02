@@ -43,6 +43,8 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 #gift #giftAdd{color:#fff;background:var(--next)}
 #pages{pointer-events:auto;display:flex;align-items:center;border-radius:3px;font-size:13px;color:var(--ink2)}
 #pages button{min-width:44px;min-height:40px;font-size:20px;color:var(--ink)}
+#pages button.lit{position:relative}
+#pages button.lit::after{content:'';position:absolute;left:12px;right:12px;bottom:5px;height:3px;border-radius:2px;background:#fff3d2;box-shadow:0 0 7px 2px rgba(255,190,92,.95)}
 #pages button:disabled{color:var(--ink3);cursor:default}
 #pageNo{min-width:84px;text-align:center;font-variant-numeric:tabular-nums}
 /* segmented controls share one sliding pill */
@@ -740,7 +742,7 @@ var MAXP=18;
 var TABLEFS=PRE+[
 'varying vec2 vU;',
 'uniform vec3 uEye;uniform vec2 uHalf;uniform vec3 uL;uniform float uSP;uniform vec3 uRoom;',
-'uniform vec4 uPc[18];uniform vec4 uPr[18];uniform vec4 uRing;uniform float uFront;uniform sampler2D uNoise;uniform vec2 uKey;',
+'uniform vec4 uPc[18];uniform vec4 uPr[18];uniform vec4 uRing;uniform vec4 uNew;uniform float uFront;uniform sampler2D uNoise;uniform vec2 uKey;',
 OUTFN,SHADOWFN,
 'float post(float x){return min(abs(x-uRoom.x),abs(x-uRoom.y));}',
 'void main(){',
@@ -802,6 +804,13 @@ OUTFN,SHADOWFN,
 /* sill */
 '  col=mix(col,vec3(.50,.45,.38),step(.36,p.y)*step(p.y,.5)*step(1.05,p.z));}',
 ' if(gl>.5&&N.y>.5){float fz=.03+.35*pow(1.-clamp(-d.y/length(d),0.,1.),5.);col=mix(col,vec3(.60,.54,.45)*side,fz*.45);col=mix(col,vec3(mc)*vec3(.95,.86,.74)*side,mir*(.07+fz*.45));}',
+'',
+/* a slim strip of light let into the board under the newest pot, with a soft spill around it */
+' if(uNew.w>.5){float nx=max(abs(p.x-uNew.x)-uNew.z,0.);',
+'  if(front&&un&&abs(k+1.-uNew.y)<.1&&post(p.x)>PW){float ny=abs(uSP-ly-TH*.5);',
+'   col=mix(col,vec3(1.25,.50,.10),.9*exp(-nx*nx*9.));',
+'   col=mix(col,vec3(6.,5.2,3.6),smoothstep(.03,0.,nx)*smoothstep(.040,.026,ny));}',
+' }',
 ' if(front&&un&&abs(k+1.-uRing.y)<.1&&post(p.x)>PW){float w=smoothstep(uRing.z,uRing.z-.03,abs(p.x-uRing.x))*smoothstep(.030,.018,abs(uSP-ly-TH*.5));col=mix(col,vec3(.20,.075,.035),w*uRing.w);}',
 ' gl_FragColor=vec4(finish(col),1.);}'
 ].join('\n');
@@ -1619,6 +1628,8 @@ var KEY='potters-wheel-table',tableAt=0;
 var all=[],page=0,share=null;
 function isMine(p){if(p.by==='shelf'||p.by==='wall')return false;return !share||!p.by||p.by===share.uid;}
 function canRemove(p){return !!p&&!p.up&&(isMine(p)||!!share&&share.owner);}
+/* the latest pot everyone can see */
+function newest(){var n=null;all.forEach(function(p){if((p.up||p.by==='shelf')&&(!n||p.t>n.t))n=p;});return n;}
 function pageCount(){return Math.max(1,Math.ceil(all.length/MAXP));}
 function showPage(n){
   all.sort(function(a,b){return a.t-b.t||(a.id<b.id?-1:a.id>b.id?1:0);});
@@ -2167,6 +2178,8 @@ function renderTable(){
   pieces.forEach(function(p,i){pcU.set([p.x,p.y,p.d.base*p.s,p.d.H*p.s],i*4);var gc=GLAZES[p.d.glaze].c[2];prU.set([p.d.mid*p.s,p.d.rim*p.s,p.z,.3*gc[0]+.6*gc[1]+.1*gc[2]],i*4);});
   gl.uniform4fv(u.uPc,pcU);gl.uniform4fv(u.uPr,prU);
   var q=pieces[sel];
+  var nw=newest(),at=nw&&nw!==q?pieces.indexOf(nw):-1;
+  gl.uniform4f(u.uNew,at<0?0:nw.x,at<0?0:nw.y/SP,at<0?1:Math.max(.22,nw.d.base*nw.s*.8),at<0?0:1);
   gl.uniform4f(u.uRing,q?q.x:0,q?q.y/SP:0,q?q.d.base*q.s*.7:1,q?1:0);
   gl.uniform1i(u.uNoise,0);setCommon(u,W,Hpx,.2);gl.uniform1f(u.uFront,0);quad();
   gl.enable(gl.DEPTH_TEST);gl.colorMask(false,false,false,false);
@@ -2482,6 +2495,7 @@ function tableUI(){
   bNew.textContent=visit?'Back to your piece':'New clay';bNew.classList.add('main');$('bSend').hidden=true;sent=false;$('bAdd').hidden=!(share&&share.owner&&share.can);
   nameMaker(pieces[sel]);
   var n=pageCount();$('pages').hidden=n<2;$('pageNo').textContent='Shelf '+(page+1)+' of '+n;$('pagePrev').disabled=page<1;$('pageNext').disabled=page>=n-1;
+  var nw=newest(),np=nw?Math.floor(all.indexOf(nw)/MAXP):page;$('pagePrev').classList.toggle('lit',np<page);$('pageNext').classList.toggle('lit',np>page);
   bRemove.hidden=sel>=0?!canRemove(pieces[sel]):!gone;
   bRemove.textContent=sel>=0?'Remove':'Undo remove';
   hint.style.opacity='';
