@@ -2151,7 +2151,8 @@ function layRows(s,wide,n){
     p.lx=Math.max(p.d.maxR*1.07,-o.left*.92)*s+.08;p.rx=Math.max(p.d.maxR*1.07,o.right*.92)*s+.08;p.w=p.lx+p.rx;
     W_.push(p.w);
   });
-  /* the order is fixed, so the only choice is where each board ends. Keep them evenly filled */
+  /* the order is fixed, so the only choice is where each board ends.
+     The top one holds about half as much as the rest, which leaves open space up there */
   n=Math.max(1,Math.min(n,Math.ceil(N/2)));
   best=[[0]];cut=[];
   for(i=1;i<=N;i++)best[0][i]=1e9;
@@ -2159,7 +2160,7 @@ function layRows(s,wide,n){
     best[k]=[1e9];cut[k]=[];
     for(i=1;i<=N;i++){
       best[k][i]=1e9;var w=0;
-      for(a=i-1;a>=0;a--){w+=W_[a];var c=best[k-1][a]+w*w+(w>wide?1e6*(w-wide):0);if(c<best[k][i]){best[k][i]=c;cut[k][i]=a;}}
+      for(a=i-1;a>=0;a--){w+=W_[a];var c=best[k-1][a]+w*w*(k===1&&n>1?2.1:1)+(w>wide?1e6*(w-wide):0);if(c<best[k][i]){best[k][i]=c;cut[k][i]=a;}}
     }
   }
   var rows=[];for(i=N,k=n;k>0&&i>0;k--){a=cut[k][i];rows.unshift(pieces.slice(a,i));i=a;}
@@ -2178,8 +2179,8 @@ function setTableCam(){
   for(s=big;s>.3;s-=.03){
     rows=layRows(s,wide,n);if(rows.fits)break;
   }
-  /* fewer rows than shelves: leave the top one clear rather than the middle */
-  var skip=Math.floor((n-rows.length)/2);
+  /* fewer rows than boards: the empty ones are at the top */
+  var skip=n-rows.length;
   rows.forEach(function(row,i){
     var sum=0;row.forEach(function(p){sum+=p.w;});
     var extra=Math.min(.55,(wide-sum)/(row.length+1)),x=-(sum+extra*(row.length-1))/2;
