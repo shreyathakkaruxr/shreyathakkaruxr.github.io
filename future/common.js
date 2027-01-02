@@ -15,14 +15,14 @@ const PALETTES={
   // Undyed materials. Touch leaves plant dyes: weld (the lime's old relative), madder, indigo, moss and ochre.
   natural:{name:'Natural',why:'Clay, limestone, fur, linen and wool in their own colours. Touch leaves plant dyes.',
     bg:'#d9d4c8',ink:'#26221c',on:'#dcf26a',main:'#6b3820',deep:'#3a1e10',light:'#c98a5c',type:'#2c251c',accent:'#c4cf3c',year:'#6a5d4a',cloth:'#dccfb4',stone:'#b9ad97',
-    bare:true,pigs:['#c4cf3c','#a63d2a','#2f5180','#5f7030','#c8892a'],trend:'#857e70',loom:{hi:'#efe6d2',sh:'#8d7f66',yarn:'#3a2a1d',bare:'#8a7552'},
+    bare:true,pigs:['#c4cf3c','#a63d2a','#2f5180','#5f7030','#c8892a'],thread:'#a63d2a',trend:'#857e70',loom:{hi:'#efe6d2',sh:'#8d7f66',yarn:'#3a2a1d',bare:'#8a7552'},
     by:{hair:{main:'#70421f',deep:'#2b1508',light:'#c69a63'}}},
   // From shreyathakkaruxr.github.io: ink, grey and the lime underline are in its CSS, paper is sampled from its pictures.
   home:{name:'Home',why:'Your homepage: ink on white, and the lime highlighter. Touch leaves a highlight.',
     bg:'#ffffff',ink:'#1d1d1f',on:'#dcf26a',main:'#1d1d1f',deep:'#000000',light:'#6e6e73',type:'#1d1d1f',accent:'#dcf26a',year:'#6e6e73',cloth:'#f2efe8',bare:true,loom:{hi:'#fbfaf6',sh:'#8f8c84',yarn:'#1d1d1f',bare:'#a5a19a'},pigs:['#dcf26a'],trend:'#b9b9bf'},
   // Orange is in the site's CSS; red, leaf and marigold are sampled from its pictures.
   bloom:{name:'Home in bloom',why:'The same page, and touch also brings out colours from your project pictures.',
-    bg:'#ffffff',ink:'#1d1d1f',on:'#dcf26a',main:'#1d1d1f',deep:'#000000',light:'#6e6e73',type:'#1d1d1f',accent:'#dcf26a',year:'#6e6e73',cloth:'#f2efe8',bare:true,loom:{hi:'#fbfaf6',sh:'#8f8c84',yarn:'#1d1d1f',bare:'#a5a19a'},pigs:['#dcf26a','#cf450e','#407227','#cc9922','#8f3832']},
+    bg:'#ffffff',ink:'#1d1d1f',on:'#dcf26a',main:'#1d1d1f',deep:'#000000',light:'#6e6e73',type:'#1d1d1f',accent:'#dcf26a',year:'#6e6e73',cloth:'#f2efe8',bare:true,loom:{hi:'#fbfaf6',sh:'#8f8c84',yarn:'#1d1d1f',bare:'#a5a19a'},thread:'#8c3026',paper:'#f5f4f0',pigs:['#dcf26a','#cf450e','#407227','#cc9922','#8f3832']},
   bare:{name:'Bare',why:'No colour until someone touches it. Each touch leaves its own pigment.',
     bg:'#f1f1ee',ink:'#2b2b28',on:'#f1f1ee',main:'#bcbcb5',deep:'#84847c',light:'#e9e9e4',type:'#4b4b46',accent:'#ff4b1f',year:'#4b4b46',cloth:'#dfdfd9',bare:true,pigs:['#ff4b1f','#1f5bff','#ffc400','#e5187f','#00a37a'],loom:{hi:'#f4f4f0',sh:'#a9a9a2',yarn:'#77776f',bare:'#a3a39b'}},
   works:{name:'Roadworks',why:'Hazard orange and tar. The future as something still being built, so mind the edges.',
@@ -65,13 +65,15 @@ function fit(words,measure,w,h,lead,space,max){
   for(;s>10;s*=.975){const L=wrap(s);if(L&&L.length*lead*s<=h)return{s,lines:L}}
   return{s,lines:wrap(s)||[words.map(o=>({...o,x:0,m:0}))]};
 }
+// Cloth and Weave hang off the wall, so their light comes low from the upper right and throws long shadows, as in the
+// picture on the Play page.
+const SUN=[.62,-.40,.62];
 // What holds things to the wall, drawn on the notes layer in front of the lit material.
 function shade(blur,x,y,a){const d=notes.getTransform().a;notes.shadowColor=`rgba(20,16,10,${a})`;notes.shadowBlur=blur*d;notes.shadowOffsetX=x*d;notes.shadowOffsetY=y*d}
-function nail(x,y,R,k=0){const g=notes;g.save();shade(R*1.5,R*.5,R*1.4,.5);g.fillStyle='#4c4a47';g.beginPath();g.arc(x,y,R,0,7);g.fill();g.restore();
-  const rim=g.createLinearGradient(x-R*.4,y-R,x+R*.4,y+R);rim.addColorStop(0,'#f4f2ee');rim.addColorStop(.45,'#8d8a85');rim.addColorStop(1,'#3a3835');g.fillStyle=rim;g.beginPath();g.arc(x,y,R,0,7);g.fill();
-  const top=g.createRadialGradient(x-R*.25,y-R*.45,R*.1,x,y,R*.95);top.addColorStop(0,'#e9e7e3');top.addColorStop(.5,'#aaa7a1');top.addColorStop(1,'#73706b');g.fillStyle=top;g.beginPath();g.arc(x,y,R*.8,0,7);g.fill();
-  // one hammer mark each, never the same
-  g.strokeStyle='rgba(40,38,35,.35)';g.lineWidth=.9;g.beginPath();g.arc(x+Math.sin(k*9)*R*.25,y+Math.cos(k*5)*R*.2,R*.3,k,k+1.9);g.stroke()}
+function nail(x,y,R,k=0){const g=notes,X=x-R*4.6,Y=y+R*3;
+  // the shadow of the shank, and of the head at the end of it
+  g.save();g.lineCap='round';g.strokeStyle=g.fillStyle='rgba(50,46,40,.42)';shade(R*.35,0,0,.3);g.lineWidth=R*.62;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.beginPath();g.ellipse(X,Y,R*.95,R*.66,-.58,0,7);g.fill();g.restore();
+  const top=g.createRadialGradient(x+R*.38,y-R*.42,R*.05,x,y,R);top.addColorStop(0,'#9a9ca1');top.addColorStop(.35,'#55575d');top.addColorStop(1,'#26272b');g.fillStyle=top;g.beginPath();g.arc(x,y,R,0,7);g.fill()}
 // The sentence sits at the same size and place on every wall: left edge, top, type size and lines.
 function layout(g,W,H){
   const edge=clamp(W*.055,20,80),side=LEFT?LEFT+28:edge,low=H*.9;g.font='700 100px '+SANS;

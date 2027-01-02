@@ -80,7 +80,7 @@ function step(dt){
 function hang(C){
   const n=notes,{x,y,r,w}=rod,o=x0-x,N=r*.62;n.save();
   const wood=n.createLinearGradient(0,y-r,0,y+r);[[0,'#e3c08d'],[.22,'#d9b27b'],[.6,'#b98a52'],[1,'#7d5730']].forEach(([a,c])=>wood.addColorStop(a,c));
-  n.save();shade(9,3,11,.4);n.fillStyle='#8d6438';n.beginPath();n.roundRect(x,y-r,w,r*2,r*.55);n.fill();n.restore();
+  n.save();shade(6,-24,15,.34);n.fillStyle='#8d6438';n.beginPath();n.roundRect(x,y-r,w,r*2,r*.55);n.fill();n.restore();
   n.fillStyle=wood;n.beginPath();n.roundRect(x,y-r,w,r*2,r*.55);n.fill();n.clip();
   for(let i=0;i<9;i++){const v=y-r+(i+.5)*r*2/9+Math.sin(i*7)*.8;n.strokeStyle=`rgba(92,58,24,${.10+.12*Math.abs(Math.sin(i*3.7))})`;n.lineWidth=.6+.5*Math.abs(Math.cos(i*5));n.beginPath();n.moveTo(x,v);for(let q=0;q<=w;q+=40)n.lineTo(x+q,v+Math.sin(q*.011+i*2)*1.1);n.stroke()}
   for(const e of[x,x+w-r*.7]){n.fillStyle='rgba(70,42,16,.22)';n.fillRect(e,y-r,r*.7,r*2)}
@@ -122,7 +122,7 @@ function draw(){
     for(let i=1;i<n.length-1;i++)P.quadraticCurveTo(n[i].x,n[i].y,(n[i].x+n[i+1].x)/2,(n[i].y+n[i+1].y)/2);P.lineTo(n.at(-1).x,n.at(-1).y);
     const y=Q.bare?pig(o.pig):C.yarn;line(P,ROPE+2,Q.bare?mix(y,'#000000',.4):C.edge);line(P,ROPE,mix(y,'#000000',.12));line(P,ROPE*.4,mix(y,'#ffffff',.18))}
 }
-SKETCH.weave={light(){return{kind:3,wall:PAL.bg||'#8fd3ea',lift:18,round:4,blur:1.6,soft:14}},resize(){const r=cv.getBoundingClientRect();if(W!==r.width||Math.abs(H-r.height)>1)build();draw()},step,draw,
+SKETCH.weave={light(){return{kind:3,wall:PAL.paper||PAL.bg||'#8fd3ea',lift:clamp(W*.04,22,50),round:4,blur:1.6,soft:5,sun:SUN}},resize(){const r=cv.getBoundingClientRect();if(W!==r.width||Math.abs(H-r.height)>1)build();draw()},step,draw,
   hint:'Pull a thread and hold.',
   say:'The letters are only threads crossing. Pull one far and hold, and the sentence comes undone. Then weave your own thread in.',
   tools:()=>[{t:'Pull',on:tool==='pull',f(){tool='pull'}},{t:'Weave',on:tool==='weave',f(){tool='weave'}},{t:'Start over',f:build}]};

@@ -13,7 +13,7 @@ void main(){vec4 a=vec4(0.);float w=0.;for(int i=-6;i<=6;i++){float k=exp(-float
   if(seed>.5)c=vec4(c.a,dot(c.rgb,vec3(.3,.59,.11)),0.,1.);a+=c*k;w+=k;}o=a/w;}`;
 const MAIN=`#version 300 es
 precision highp float;in vec2 v;out vec4 o;
-uniform sampler2D src,near,wide,grain;uniform vec2 res,ptr;uniform float kind,T,t,scroll,lift,round,ratio,still;uniform vec3 wall,stone;
+uniform sampler2D src,near,wide,grain;uniform vec2 res,ptr;uniform float kind,T,t,scroll,lift,round,ratio,still;uniform vec3 wall,stone,sunny;
 // grain: r clouds, g fine grain, b pits, a fibre
 vec4 G(vec2 p){return texture(grain,p/256.);}
 float pits(vec2 q){return smoothstep(.70,.92,G(q*.8+11.).b+(G(q*.3+61.).r-.5)*.9)*smoothstep(.35,.6,G(q*2.3).b+.1);}
@@ -39,7 +39,7 @@ float skin(vec2 p){ // surface of the material itself
 float H(vec2 p){float c=smoothstep(.3,.7,texture(near,p/res).r);if(wet())c*=1.-below(p);return mix(ground(p),body(p)+skin(p),c);}
 void main(){
   vec2 p=v*res;vec4 s=texture(src,v);float cov=s.a,dn=below(p);vec3 alb=s.rgb/max(cov,.004);
-  vec3 L=normalize(vec3(-.26,-.74,.62));
+  vec3 L=normalize(sunny);bool low=sunny.x>0.;
   float e=.75;float hx=H(p+vec2(e,0.))-H(p-vec2(e,0.)),hy=H(p+vec2(0.,e))-H(p-vec2(0.,e));
   vec3 n=normalize(vec3(-vec2(hx,hy)/(2.*e),1.15));
   if(kind>1.5&&kind<2.5&&cov>.5)n=vec3(0.,0.,1.);
@@ -60,9 +60,9 @@ void main(){
   if(wet()&&dn>.5){float c=smoothstep(.35,.7,texture(near,p/res).r),u=smoothstep(.35,.7,texture(near,(p+dir*round*.55)/res).r);occ=max(occ*0.,c*(1.-u));}
   float hang=texture(wide,(p+dir*lift)/res).r;hang=smoothstep(.12,.88,hang)*(1.-cov)*(1.-dn);
   float edge=texture(wide,p/res).r*(1.-cov)*(1.-dn);
-  float sun=1.,shade=(1.-occ*.92)*(1.-hang*.85),dif=max(dot(n,L),0.)/L.z;
+  float sun=1.,shade=(1.-occ*.92)*(1.-hang*(low?.62:.85)),dif=max(dot(n,L),0.)/L.z;
   if(kind>1.5&&kind<2.5)dif=mix(dif,1.,cov);
-  vec3 amb=vec3(.52,.525,.53)*(.86+.14*n.z)*(1.-edge*.34)*(1.-hang*.20);
+  vec3 amb=vec3(.52,.525,.53)*(.86+.14*n.z)*(1.-edge*.34)*(1.-hang*.20)*(low?mix(vec3(1.),vec3(1.05,1.,.93),hang):vec3(1.));
   vec3 lit=col*(amb+vec3(.56,.53,.48)*dif*shade*(.16+.84*sun));
   // wet clay shines, and dries as it nears today
   vec3 hv=normalize(L+vec3(0.,0.,1.));float gloss=wet()?cov*(1.-dn)*mix(.06,1.,smoothstep(.05,.7,damp)):0.;
@@ -102,6 +102,6 @@ return{cv,draw(from,o){
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(M.P);
   [src,pool[1],pool[3],grain].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t)});['src','near','wide','grain'].forEach((k,i)=>gl.uniform1i(M.u(k),i));
   const f=(k,v)=>gl.uniform1f(M.u(k),v);f('flip',-1);f('kind',o.kind);f('T',o.T||1e5);f('t',STILL?0:now/1000);f('still',STILL?0:1);f('scroll',o.scroll||0);f('lift',o.lift);f('round',o.round);
-  gl.uniform2f(M.u('res'),W,H);gl.uniform2f(M.u('ptr'),hand.x,hand.y);gl.uniform3f(M.u('wall'),...V(o.wall));gl.uniform3f(M.u('stone'),...V(o.stone||o.wall));
+  gl.uniform2f(M.u('res'),W,H);gl.uniform2f(M.u('ptr'),hand.x,hand.y);gl.uniform3f(M.u('sunny'),...(o.sun||[-.26,-.74,.62]));gl.uniform3f(M.u('wall'),...V(o.wall));gl.uniform3f(M.u('stone'),...V(o.stone||o.wall));
   gl.drawArrays(gl.TRIANGLES,0,3)}};
 })();
