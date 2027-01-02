@@ -104,7 +104,7 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 #posies .set button{height:70px;padding-bottom:6px}#posies .set img{width:38px;height:38px}
 }
 @media (max-aspect-ratio:5/4) and (min-width:660px){
-#plantSet{grid-template-columns:repeat(8,minmax(0,1fr))}
+#plantSet{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media (max-width:519px) and (max-aspect-ratio:5/4){#posySet{grid-template-columns:repeat(4,minmax(0,1fr))}#posies .set button{height:60px;font-size:11px}#posies .set img{width:30px;height:30px}}
 /* room to spare: panels float at the left, clear of the wheel */
@@ -132,8 +132,9 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 @keyframes shake{0%,100%{transform:none}12%,37%,62%{transform:translateX(-7px)}25%,50%,75%{transform:translateX(7px)}88%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}#row button{animation:none}button,.pill{transition:none}button:active{transform:none}}
 #back{position:fixed;z-index:3;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:inline-flex;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:0 14px 0 10px;border-radius:4px;font-size:14px;font-weight:500;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-#back:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
-@media (max-width:699px){#back{height:38px}#steps{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}#by{top:calc(max(12px,env(safe-area-inset-top)) + 98px)}}
+#owner{position:fixed;z-index:3;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));min-height:0;height:44px;padding:0 14px;border:0;border-radius:4px;font:500 14px/1 var(--font);letter-spacing:-.01em;color:var(--ink);cursor:pointer}
+#owner:focus-visible,#back:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
+@media (max-width:699px){#back,#owner{height:38px}#steps{top:calc(max(12px,env(safe-area-inset-top)) + 46px)}#by{top:calc(max(12px,env(safe-area-inset-top)) + 98px)}}
 </style>
 </head>
 <body>
@@ -160,6 +161,7 @@ button:focus-visible{outline:3px solid rgba(29,29,31,.55);outline-offset:2px}
 <button type="button" class="main" id="bSend" hidden>Send</button>
 </div>
 <p id="by" class="glass" hidden></p>
+<button type="button" id="owner" class="glass" hidden>Owner</button>
 <p id="hint">Pick a shape or drag the clay</p>
 </div>
 <div id="gift" class="glass" role="dialog" aria-labelledby="giftTitle" hidden><p id="giftTitle"></p><textarea id="giftText" rows="5" spellcheck="false" aria-labelledby="giftTitle"></textarea><p id="giftNote" role="status"></p><div><button type="button" id="giftClose">Close</button><button type="button" id="giftAdd">Add to the shelf</button></div></div>
@@ -423,11 +425,11 @@ GLAZEFN,ENVFN,OUTFN,SHADOWFN,
 ' float dep=0.;vec3 Ps=vec3(0.);',
 ' if(uStN>.5){',
 '  vec3 X=-T*cos(th)-C*sin(th),Z=-T*sin(th)+C*cos(th);',
-'  for(int i=0;i<10;i++){vec4 s=uSt[i];vec3 k=uSk[i];float pl=step(7.5,k.x);',
+'  for(int i=0;i<10;i++){vec4 s=uSt[i];vec3 k=uSk[i];float pl=step(15.5,k.x);',
 '   vec2 q=mix(vec2(wrapA(th-s.x)*rad,y-s.y*H),fl-s.xy,pl);',
 '   vec2 ex=vec2(cos(s.z),sin(s.z)),ey=vec2(-ex.y,ex.x);vec2 e=vec2(dot(q,ex),dot(q,ey))/max(k.y,.01);',
 '   float on=step(max(abs(e.x),abs(e.y)),.485)*k.z*mix(1.-smoothstep(.3,.45,reg),smoothstep(.6,.8,reg),pl);',
-'   float id=k.x-8.*pl;vec2 uv=(vec2(mod(id,4.),floor(id/4.+.01))+clamp(e,-.485,.485)+.5)*vec2(.25,.5);',
+'   float id=k.x-16.*pl;vec2 uv=(vec2(mod(id,4.),floor(id/4.+.01))+clamp(e,-.485,.485)+.5)*vec2(.25,.25);',
 '   vec4 t=texture2D(uPlant,uv);vec2 g=(t.rg-.502)*2.*on;vec2 w=ex*g.x+ey*g.y;',
 '   Ps+=mix(C*w.x+T*w.y,X*w.x+Z*w.y,pl);dep=max(dep,t.b*on);}}',
 ' if(uNm.w>.5&&reg<.3){vec2 e=vec2(-wrapA(th-uNa.x)*rad,y-uNa.y)/uNa.z;',
@@ -1222,7 +1224,7 @@ function target(w,h,depth){
 }
 function freeTarget(t){if(!t)return;gl.deleteTexture(t.tex);gl.deleteFramebuffer(t.fb);if(t.rb)gl.deleteRenderbuffer(t.rb);}
 /* leaves and flowers, drawn as depth maps: brighter presses deeper */
-var PLANTS=['Fern','Lavender','Leaf','Daisy','Wheat','Eucalyptus','Ginkgo','Rosemary'];
+var PLANTS=['Fern','Lavender','Leaf','Daisy','Wheat','Eucalyptus','Ginkgo','Rosemary','Maple','Branch','Seed heads'];
 var plantImg=[],plantData=null;
 function drawPlant(c,k,tone){
   var part=0;
@@ -1263,11 +1265,35 @@ function drawPlant(c,k,tone){
     for(var q=-1;q<=1;q+=2){c.save();c.translate(0,104);c.fillStyle=g(145);c.beginPath();c.moveTo(0,0);
       c.bezierCurveTo(q*46,14,q*96,20,q*108,54);c.bezierCurveTo(q*104,92,q*64,128,q*30,126);c.bezierCurveTo(q*14,122,q*8,104,0,82);c.closePath();c.fill();
       c.lineWidth=1.6;c.strokeStyle=g(235);for(i=0;i<11;i++){var a=.1+i*.118;c.beginPath();c.moveTo(0,2);c.quadraticCurveTo(q*Math.sin(a)*50,Math.cos(a)*62,q*Math.sin(a*1.02)*(108-i*.4),Math.cos(a)*(118+i*3)+4);c.stroke();}c.restore();}
+  }else if(k===8){
+    /* five toothed lobes, each with its own rib */
+    stem(4,6,-3,40,0,84,4.5);
+    var L=[[-1.98,66,.20],[-1.02,118,.25],[0,150,.25],[1.02,118,.25],[1.98,66,.20]],P=[],u=function(a,r){return [Math.sin(a)*r,82+Math.cos(a)*r];};
+    L.forEach(function(l,n){var a=l[0],r=l[1],w=l[2];
+      P.push(u(a-w*2.0,r*.44),u(a-w*1.25,r*.66),u(a-w*1.05,r*.58),u(a-w*.62,r*.84),u(a-w*.46,r*.77),u(a,r),u(a+w*.46,r*.77),u(a+w*.62,r*.84),u(a+w*1.05,r*.58),u(a+w*1.25,r*.66),u(a+w*2.0,r*.44));
+      if(n<4)P.push(u((a+L[n+1][0])/2,r*.36+6));});
+    c.fillStyle=g(150);c.beginPath();c.moveTo(0,76);P.forEach(function(q){c.lineTo(q[0],q[1]);});c.closePath();c.fill();
+    c.strokeStyle=g(240);c.lineCap='round';
+    L.forEach(function(l){var e=u(l[0],l[1]*.93);c.lineWidth=3;c.beginPath();c.moveTo(0,82);c.lineTo(e[0],e[1]);c.stroke();c.lineWidth=1.7;
+      for(i=1;i<5;i++)for(var q=-1;q<=1;q+=2){var m=u(l[0],l[1]*(.2+i*.15)),n=u(l[0]+q*l[2]*(1.15-i*.16),l[1]*(.36+i*.145));c.beginPath();c.moveTo(m[0],m[1]);c.lineTo(n[0],n[1]);c.stroke();}});
+  }else if(k===9){
+    stem(-16,8,20,110,4,204,4);
+    [[.12,-1,54,-1.18],[.20,1,58,1.12],[.38,-1,70,-1.02],[.46,1,70,1.0],[.66,-1,66,-.82],[.73,1,62,.86],[.98,0,62,-.02]].forEach(function(b,n){
+      t=b[0];var x=(1-t)*(1-t)*-16+2*t*(1-t)*20+t*t*4,y=(1-t)*(1-t)*8+2*t*(1-t)*110+t*t*204,l=b[2];
+      c.save();c.translate(x,y);c.rotate(-b[3]);stem(0,0,0,6,0,13,2.4);c.translate(0,9);leaf(0,0,0,l,l*.36,n%2?165:148,2.6);
+      c.strokeStyle=g(228);c.lineWidth=1.5;for(i=1;i<6;i++)for(var q=-1;q<=1;q+=2){var v=l*(.1+i*.125);c.beginPath();c.moveTo(0,v);c.lineTo(q*l*.235*Math.sin(Math.PI*(.2+i*.125)),v+l*.13);c.stroke();}
+      c.restore();});
+  }else if(k===10){
+    [[-4,176,66,13,0],[-60,118,42,9,-.35],[56,132,46,10,.3]].forEach(function(b,n){
+      var bx=b[0],by=b[1],r=b[2],N=b[3];stem(n?bx*.05:0,n?40:8,bx*.35,by*.55,bx,by,n?2.6:3.6);
+      for(i=0;i<N;i++){var a=b[4]+(i/(N-1)-.5)*2.5,rr=r*(1-.10*Math.abs(Math.sin(i*2.1))),ex=bx+Math.sin(a)*rr,ey=by+Math.cos(a)*rr;
+        stem(bx,by,bx+Math.sin(a)*rr*.5,by+Math.cos(a)*rr*.62,ex,ey,1.5);
+        for(var q=0;q<7;q++){var w=q*2.4+i,d=q?5.4*Math.sqrt(q/3.2):0;c.fillStyle=g(q%2?215:185);c.beginPath();c.arc(ex+Math.cos(w)*d,ey+Math.sin(w)*d,2.3,0,7);c.fill();}}});
   }else{[[0,244,0],[-44,184,1],[42,200,2]].forEach(function(b){var h=b[1];stem(0,10,b[0]*.2,h*.5,b[0],h,3);
       for(i=1;i<17;i++){t=i/17;var x=2*t*(1-t)*b[0]*.2+t*t*b[0],y=10+t*(h-10);if(y<50&&b[0])continue;leaf(x,y,.62-t*.25,27,3.2,190);leaf(x,y,-.62+t*.25,27,3.2,190);}leaf(b[0],h-4,0,18,3,200);});}
 }
 function makePlants(){
-  var CW=1024,CH=512,cn=document.createElement('canvas');cn.width=CW;cn.height=CH;
+  var CW=1024,CH=1024,cn=document.createElement('canvas');cn.width=CW;cn.height=CH;
   var c=cn.getContext('2d',{willReadFrequently:true});c.fillStyle='#000';c.fillRect(0,0,CW,CH);
   PLANTS.forEach(function(n,k){
     c.save();c.beginPath();c.rect((k%4)*256,(k>>2)*256,256,256);c.clip();
@@ -1597,7 +1623,7 @@ function initGL(){
   R.shelf=lathe([[.62,-5],[.62,-.5],[.66,-.42],[.78,-.335],[1.0,-.30],[1.86,-.285],[1.94,-.27],[1.995,-.235],[2.022,-.185],[2.03,-.12],[2.022,-.055],[2.0,-.02],[1.965,-.003],[1.93,0],[1.4,0],[.7,0],[.3,0],[0,0]],128);
   R.tileM=tileMesh();
   R.noise=texture(0,256,256,NOISE,gl.REPEAT,true);
-  R.plant=texture(5,1024,512,plantData,gl.CLAMP_TO_EDGE,true);
+  R.plant=texture(5,1024,1024,plantData,gl.CLAMP_TO_EDGE,true);
   R.names=texture(4,1024,1024,null,gl.CLAMP_TO_EDGE,false);nameSlots={};slotNext=0;
   R.profData=new Uint8Array(64*4);
   R.prof=texture(1,64,1,R.profData,gl.CLAMP_TO_EDGE,false);
@@ -1626,7 +1652,7 @@ var KEY='potters-wheel-table',tableAt=0;
 /* every piece anyone has made, oldest first. Each shelf unit shows MAXP of them */
 var all=[],page=0,share=null;
 function isMine(p){if(p.by==='shelf'||p.by==='wall')return false;return !share||!p.by||p.by===share.uid;}
-function canRemove(p){return !!p&&!p.up&&(isMine(p)||!!share&&share.owner);}
+function canRemove(p){return !!p&&(!!owner&&!!p.doc||!p.up&&(isMine(p)||!!share&&share.owner));}
 /* the latest pot everyone can see */
 function newest(){var n=null;all.forEach(function(p){if((p.up||p.by==='shelf')&&(!n||p.t>n.t))n=p;});return n;}
 function pageCount(){return Math.max(1,Math.ceil(all.length/MAXP));}
@@ -1651,7 +1677,7 @@ function unpackPiece(o,by){
   if(!o||!Array.isArray(o.r)||o.r.length!==NS||!Array.isArray(o.g)||o.g.length!==NS||!(o.H>=.4&&o.H<=2.5)||!GLAZES[o.k|0])return null;
   var fig=o.c>0&&o.c<4?o.c|0:0,f=Array.isArray(o.f)?o.f:[0,0];
   var p=makePiece({H:+o.H,r:new Float32Array(o.r.map(function(v){return num(v,.08,1.35,.5);})),ridge:new Float32Array(o.g.map(function(v){return num(v,0,1,0);})),fig:fig,mood:o.m===undefined?[0,0,3,1][fig]:clamp(o.m|0,0,5),closed:fig?1:0,free:o.v?1:0,ruf:o.w?1:0,mark:cleanMark(typeof o.x==='string'?o.x:''),na:o.q===undefined||o.q===null?undefined:num(o.q,-99,99,0),
-    st:(Array.isArray(o.l)?o.l:[]).slice(0,10).filter(Array.isArray).map(function(q){return {a:num(q[0],-99,99,0),b:num(q[1],-9,9,0),r:num(q[2],-99,99,0),k:clamp(q[3]|0,0,7),p:q[4]?1:0,s:num(q[5],.05,3,.8),t:1};})},num(o.s,-999,999,0),o.n===2?o.k|0:OLD_GLAZE[o.k|0],[num(f[0],-.1,.1,0),num(f[1],-.1,.1,0)],0,0,num(o.a,-99,99,0));
+    st:(Array.isArray(o.l)?o.l:[]).slice(0,10).filter(Array.isArray).map(function(q){return {a:num(q[0],-99,99,0),b:num(q[1],-9,9,0),r:num(q[2],-99,99,0),k:clamp(q[3]|0,0,PLANTS.length-1),p:q[4]?1:0,s:num(q[5],.05,3,.8),t:1};})},num(o.s,-999,999,0),o.n===2?o.k|0:OLD_GLAZE[o.k|0],[num(f[0],-.1,.1,0),num(f[1],-.1,.1,0)],0,0,num(o.a,-99,99,0));
   if(o.y!==undefined&&o.y!==null)p.d.posy=clamp(o.y|0,-1,POSIES.length-1);
   p.id=typeof o.i==='string'&&/^[a-z0-9]{6,24}$/.test(o.i)?o.i:newId();p.t=num(o.t,0,4e12,0);p.by=by||null;p.d.by=p.by;p.gift=o.j?1:0;
   return p;
@@ -1758,10 +1784,49 @@ function goSolo(){
   if(share&&share.ready||solo)return;solo=true;
   try{JSON.parse($('shelfNow').textContent).forEach(function(o){var p=unpackPiece(o,'shelf');if(p)all.push(p);});}catch(e){}
   showPage(0);if(state==='table')setTableCam();tableUI();loadWall();
+  if(ownerFlag())loadAuth().then(function(){ownerUI();},function(){});
 }
 /* a visitor cannot save here, so they send the piece instead */
 function mustSend(){return false;}
 var POTSHELF='https://firestore.googleapis.com/v1/projects/pottery-shelf/databases/(default)/documents/pots',wallNote='';
+/* ---- the owner. Signing in only matters because the database accepts deletes from one Google account */
+var FB={apiKey:'AIzaSyA1VkEQNh8OVK07A-XiuXqysz9_U6uBvSQ',authDomain:'pottery-shelf.firebaseapp.com',projectId:'pottery-shelf',appId:'1:609931371279:web:dcdd20eda00e823173d47a'};
+var fb=null,owner=null,asking=null;
+function loadAuth(){
+  if(fb)return Promise.resolve(fb);
+  var B='https://www.gstatic.com/firebasejs/10.14.1/firebase-';
+  return Promise.all([import(B+'app.js'),import(B+'auth.js')]).then(function(m){
+    var a=m[1].getAuth(m[0].initializeApp(FB));fb={m:m[1],a:a};
+    return a.authStateReady().then(function(){return a.currentUser?checkOwner(a.currentUser):null;}).then(function(){return fb;});
+  });
+}
+function ownerFlag(v){try{if(v===undefined)return localStorage.getItem('potters-wheel-owner');if(v)localStorage.setItem('potters-wheel-owner','1');else localStorage.removeItem('potters-wheel-owner');}catch(e){}}
+function ownerUI(t){$('owner').textContent=t||(owner?'Sign out':fb?'Sign in with Google':'Owner');tableUI();}
+/* the database answers 403 to anyone but the owner */
+function checkOwner(u){
+  return u.getIdToken().then(function(k){return fetch(POTSHELF.replace(/pots$/,'owner/me'),{headers:{Authorization:'Bearer '+k}});}).then(function(r){
+    if(r.status===403){wallNote='That account cannot remove pots';return fb.m.signOut(fb.a);}
+    owner=u;ownerFlag(1);
+  });
+}
+function ownerTap(){
+  if(owner){fb.m.signOut(fb.a);owner=null;ownerFlag(0);wallNote='Signed out';ownerUI();return;}
+  if(!fb){ownerUI('One moment');loadAuth().then(function(){ownerUI();},function(){wallNote='Sign-in could not be reached. Try again';ownerUI();});return;}
+  var g=new fb.m.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});
+  fb.m.signInWithPopup(fb.a,g).then(function(r){wallNote='';return checkOwner(r.user);}).then(function(){if(owner)wallNote='Tap a visitor\u2019s pot, then Remove';ownerUI();},function(e){
+    wallNote=/popup-closed|cancelled/.test(e&&e.code)?'':'Sign-in did not work. Try again';ownerUI();});
+}
+/* asks once more on the button itself, because this cannot be undone */
+function ownerDelete(p){
+  if(asking!==p){asking=p;tableUI();setTimeout(function(){if(asking===p){asking=null;tableUI();}},5000);return;}
+  asking=null;if(p.going)return;p.going=true;
+  owner.getIdToken().then(function(k){return fetch('https://firestore.googleapis.com/v1/'+p.doc,{method:'DELETE',headers:{Authorization:'Bearer '+k}});}).then(function(r){
+    if(!r.ok)throw 0;
+    var end=function(){if(shown===p)leaveView();var i=all.indexOf(p);if(i>=0)all.splice(i,1);if(lastPiece===p)lastPiece=null;sel=-1;gone=null;showPage(page);savePieces();wallNote='Removed from the shelf';};
+    if(state==='view'&&shown===p)fade={t:0,done:false,fn:function(){end();setTableCam();setState('table');}};
+    else{end();if(state==='table')setTableCam();tableUI();}
+  }).catch(function(){p.going=false;wallNote='It could not be removed. Try again';tableUI();});
+}
 /* newest first, because each one is filed under a number that counts down */
 function loadWall(){
   fetch(POTSHELF+'?pageSize=150').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
@@ -1769,8 +1834,8 @@ function loadWall(){
     (j.documents||[]).forEach(function(d){
       var p=null;try{p=unpackPiece(JSON.parse(d.fields.p.stringValue),'wall');}catch(e){}
       if(!p)return;
-      if(had[p.id]){if(isMine(had[p.id]))had[p.id].up=1;return;}
-      had[p.id]=p;p.up=1;p.t=Date.parse(d.createTime)||1;if(!p.d.mark){p.d.mark=p.sh.mark='A visitor';}
+      if(had[p.id]){if(isMine(had[p.id]))had[p.id].up=1;had[p.id].doc=d.name;return;}
+      had[p.id]=p;p.up=1;p.doc=d.name;p.t=Date.parse(d.createTime)||1;if(!p.d.mark){p.d.mark=p.sh.mark='A visitor';}
       all.push(p);
     });
     var held=pieces[sel];showPage(page);sel=held?pieces.indexOf(held):-1;
@@ -1781,9 +1846,10 @@ function postPiece(p){
   if(!p||!isMine(p)||p.up||p.sending)return;
   p.sending=true;wallNote='Putting it on the shelf';
   var o=packPiece(p);if(!o.x)o.x='A visitor';
-  fetch(POTSHELF+'?documentId='+(9e12-Date.now())+'-'+p.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:{stringValue:o.x.slice(0,40)},p:{stringValue:JSON.stringify(o)}}})}).then(function(r){
+  var key=(9e12-Date.now())+'-'+p.id;
+  fetch(POTSHELF+'?documentId='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{name:{stringValue:o.x.slice(0,40)},p:{stringValue:JSON.stringify(o)}}})}).then(function(r){
     if(!r.ok&&r.status!==409)throw 0;
-    p.sending=false;p.up=1;savePieces();wallNote='It\u2019s on the shelf for everyone to see';tableUI();
+    p.sending=false;p.up=1;p.doc=POTSHELF.slice(POTSHELF.indexOf('projects/'))+'/'+key;savePieces();wallNote='It\u2019s on the shelf for everyone to see';tableUI();
   }).catch(function(){p.sending=false;wallNote='The shelf could not be reached. Open your piece and try again';tableUI();});
 }
 /* a piece as a short code that fits in a text message */
@@ -1994,7 +2060,7 @@ function drawPot(cam,d,m,scale,o){
   gl.uniform3f(u.uWabi,o.wabi===undefined?wabiOf(d.seed):o.wabi,o.lump||0,d.ruf||0);
   gl.uniform2f(u.uFig,d.fig||(d.free?1:0),d.fig?(o.figA===undefined?1:o.figA):0);
   var st=d.st||[];stU.fill(0);skU.fill(0);
-  st.forEach(function(q,i){stU.set([q.a,q.b,q.r,0],i*4);skU.set([q.k+(q.p?8:0),q.s,q.t],i*3);});
+  st.forEach(function(q,i){stU.set([q.a,q.b,q.r,0],i*4);skU.set([q.k+(q.p?16:0),q.s,q.t],i*3);});
   gl.uniform1f(u.uStN,st.length);gl.uniform4fv(u.uSt,stU);gl.uniform3fv(u.uSk,skU);gl.uniform1i(u.uPlant,5);
   gl.uniform4f(u.uG,o.pour,o.glaze>=0&&GLAZES[o.glaze].sty===1?.1:o.glaze>=0&&GLAZES[o.glaze].sty===4?-.2:d.foot,d.H,o.glaze>=0?1:0);gl.uniform1f(u.uSeed,d.seed);
   gl.uniform1f(u.uWell,d.well);
@@ -2478,9 +2544,9 @@ BOWLS.forEach(function(w,i){
 openSet(0);
 var viewed=false,hinted=false,wheelLabel=cv.getAttribute('aria-label');
 function tableUI(){
-  tableDirty=true;
+  tableDirty=true;$('owner').hidden=state!=='table';
   if(state==='view'){
-    bNew.textContent=isMine(shown)&&!shown.up?'Put on the shelf':'Back to the shelf';bRemove.textContent='Remove';bRemove.hidden=!canRemove(shown);nameMaker(shown);$('pages').hidden=$('bAdd').hidden=true;
+    bNew.textContent=isMine(shown)&&!shown.up?'Put on the shelf':'Back to the shelf';bRemove.textContent=asking===shown?'Remove for good?':'Remove';bRemove.hidden=!canRemove(shown);nameMaker(shown);$('pages').hidden=$('bAdd').hidden=true;
     var go=mustSend(shown);$('bSend').hidden=!go;$('bSend').textContent=sent?'Copy again':'Send to '+HOST;bNew.classList.toggle('main',!go);if(go)bRemove.hidden=true;
     hint.hidden=viewed;hint.style.opacity='';hint.textContent=isMine(shown)&&!shown.up?'Put it on the shelf for everyone to see':'Drag to turn it. Drag up or down to tilt';
     return;
@@ -2496,7 +2562,7 @@ function tableUI(){
   var n=pageCount();$('pages').hidden=n<2;$('pageNo').textContent='Shelf '+(page+1)+' of '+n;$('pagePrev').disabled=page<1;$('pageNext').disabled=page>=n-1;
   var nw=newest(),np=nw?Math.floor(all.indexOf(nw)/MAXP):page;$('pagePrev').classList.toggle('lit',np<page);$('pageNext').classList.toggle('lit',np>page);
   bRemove.hidden=sel>=0?!canRemove(pieces[sel]):!gone;
-  bRemove.textContent=sel>=0?'Remove':'Undo remove';
+  bRemove.textContent=sel>=0?(asking===pieces[sel]?'Remove for good?':'Remove'):'Undo remove';
   hint.style.opacity='';
   hint.textContent=pieces.length?'Tap a piece to see it up close':'The shelves are empty. Fired pieces land here';
   hint.hidden=arranged&&pieces.length>0;
@@ -2713,7 +2779,10 @@ function settleMorph(){if(morph){setMorph(1);morph=null;}}
   if(state!=='table'||fade)return;
   sel=-1;gone=null;showPage(page+(i?1:-1));setTableCam();tableUI();
 });});
+$('owner').addEventListener('click',ownerTap);
 bRemove.addEventListener('click',function(){
+  var o=state==='view'?shown:state==='table'&&sel>=0?pieces[sel]:null;
+  if(o&&o.doc&&owner){if(!fade)ownerDelete(o);return;}
   if(state==='view'){
     if(!fade)fade={t:0,done:false,fn:function(){var q=shown;gone=isMine(q)?q:null;sel=-1;leaveView();dropPiece(q);setTableCam();setState('table');}};
     return;
