@@ -43,7 +43,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d1d1f;outline-offset:2p
 #say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 32px));margin:0;padding:11px 20px;border-radius:22px;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .5s}
 #say.gone{opacity:0}
 /* the tool in hand, in place of the cursor */
-#tool{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;filter:drop-shadow(2px 7px 5px rgba(20,16,10,.34))}
+#tool{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;filter:drop-shadow(0 0 .5px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff) drop-shadow(.5px 2px 1.5px rgba(20,16,10,.4))}
 #tool[hidden]{display:none}
 #tool svg{position:absolute;left:-130px;top:-80px;overflow:visible}
 body.held main canvas{cursor:none!important}
