@@ -1813,7 +1813,7 @@ function ownerTap(){
   if(owner){fb.m.signOut(fb.a);owner=null;ownerFlag(0);wallNote='Signed out';ownerUI();return;}
   if(!fb){ownerUI('One moment');loadAuth().then(function(){ownerUI();},function(){wallNote='Sign-in could not be reached. Try again';ownerUI();});return;}
   var g=new fb.m.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});
-  fb.m.signInWithPopup(fb.a,g).then(function(r){wallNote='';return checkOwner(r.user);}).then(function(){if(owner)wallNote='Tap a visitor\u2019s pot, then Remove';ownerUI();},function(e){
+  fb.m.signInWithPopup(fb.a,g).then(function(r){wallNote='';return checkOwner(r.user);}).then(function(){if(owner)wallNote=state==='view'?(shown&&shown.doc?'Signed in. You can remove this pot now':'Signed in. This pot is built into the page'):'Signed in. Tap a visitor\u2019s pot, then Remove';ownerUI();},function(e){
     wallNote=/popup-closed|cancelled/.test(e&&e.code)?'':'Sign-in did not work. Try again';ownerUI();});
 }
 /* asks once more on the button itself, because this cannot be undone */
@@ -2544,11 +2544,12 @@ BOWLS.forEach(function(w,i){
 openSet(0);
 var viewed=false,hinted=false,wheelLabel=cv.getAttribute('aria-label');
 function tableUI(){
-  tableDirty=true;$('owner').hidden=state!=='table';
+  tableDirty=true;$('owner').hidden=state!=='table'&&state!=='view';
   if(state==='view'){
     bNew.textContent=isMine(shown)&&!shown.up?'Put on the shelf':'Back to the shelf';bRemove.textContent=asking===shown?'Remove for good?':'Remove';bRemove.hidden=!canRemove(shown);nameMaker(shown);$('pages').hidden=$('bAdd').hidden=true;
     var go=mustSend(shown);$('bSend').hidden=!go;$('bSend').textContent=sent?'Copy again':'Send to '+HOST;bNew.classList.toggle('main',!go);if(go)bRemove.hidden=true;
     hint.hidden=viewed;hint.style.opacity='';hint.textContent=isMine(shown)&&!shown.up?'Put it on the shelf for everyone to see':'Drag to turn it. Drag up or down to tilt';
+    if(wallNote){hint.textContent=wallNote;hint.hidden=false;}
     return;
   }
   if(state!=='table'){
