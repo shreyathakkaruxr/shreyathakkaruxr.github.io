@@ -1,0 +1,61 @@
+/* The material fills the screen. Controls are clear glass floating above it, set in the system font, as on Apple platforms.
+   --bg and --ink come from the palette in use; the glass is the same over every palette. */
+body{--bg:#fff;--ink:#1d1d1f;--label:#1d1d1f;--second:#515154;--lime:#dcf26a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--label);font:400 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.01em;overflow:hidden;-webkit-font-smoothing:antialiased}
+main{position:fixed;inset:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:none;user-select:none;-webkit-user-select:none}
+body[data-s=wet] #c-wet,body[data-s=hair] #c-hair,body[data-s=cloth] #c-cloth,body[data-s=weave] #c-weave{display:block}
+/* the sketches draw flat and take the pointer; #view shows them lit, #notes holds the handwriting */
+#view,#notes{display:block;pointer-events:none}
+body:not(.flat) main canvas[id^=c-]{opacity:0}
+body.flat #view{display:none}
+.glass{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.13)}
+#bar{position:fixed;top:0;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:16px 20px 8px;pointer-events:none}
+#bar>*{pointer-events:auto}
+#back{justify-self:start;display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 15px;border-radius:22px;font-weight:500;color:var(--label);text-decoration:none}
+#right{display:flex;justify-content:flex-end;gap:8px}
+#tools{display:flex;gap:8px}
+button{font:500 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.015em;color:var(--label);background:none;border:0;border-radius:22px;height:44px;padding:0 16px;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+button:active{transform:scale(.96)}
+button:focus-visible,a:focus-visible{outline:3px solid #1d1d1f;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.seg{position:relative;display:flex;border-radius:22px;padding:0 4px}
+.seg button{padding:0 15px;color:var(--second)}
+.seg button:hover,.seg button[aria-current]{color:var(--label)}
+/* the selected item, marked the way the site marks the page you are on */
+.seg span,#tools span{position:relative;display:inline-block;line-height:20px;isolation:isolate}
+.seg [aria-current] span::after{content:"";position:absolute;z-index:-1;left:-3px;right:-3px;bottom:0;height:8px;background:var(--lime);border-radius:5px 3px 6px 2px/6px 4px 5px 3px;transform:rotate(-1.6deg)}
+.round{width:44px;padding:0;display:grid;place-items:center;flex:none}
+#swatch{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 2.5px rgba(0,0,0,.2)}
+.menu{position:fixed;top:68px;right:20px;max-height:calc(100% - 84px);overflow-y:auto;width:264px;border-radius:22px;padding:8px;background:rgba(255,255,255,.8)}
+.menu[hidden]{display:none}
+#pals button{display:flex;align-items:center;gap:12px;width:100%;padding:0 12px;border-radius:14px;font-weight:400}
+#pals button:hover{background:rgba(0,0,0,.06)}
+#pals i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 .5px rgba(0,0,0,.3)}
+#pals em{margin-left:auto;font-style:normal;font-weight:600;opacity:0}
+#pals [aria-checked=true] em{opacity:1}
+#about{padding:18px 20px;width:300px}
+#about h3{margin:0 0 4px;font-size:17px;font-weight:600;letter-spacing:-.022em}
+#about p{margin:0 0 12px;color:var(--second)}#about p:last-child{margin:0}
+#about a{color:var(--label);text-underline-offset:3px}
+#say{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 32px));margin:0;padding:11px 20px;border-radius:22px;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .5s}
+#say.gone{opacity:0}
+/* the tool in hand, in place of the cursor */
+#tool{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;filter:drop-shadow(2px 7px 5px rgba(20,16,10,.34))}
+#tool[hidden]{display:none}
+#tool svg{position:absolute;left:-130px;top:-80px;overflow:visible}
+body.held main canvas{cursor:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+@media(max-width:860px){#bar{grid-template-columns:1fr auto;padding:12px 16px 8px}#back{display:none}#kinds{justify-self:start;order:1}#right{display:contents}#tools{order:3;grid-column:1/-1}#icons{order:2}.menu{top:64px;right:16px}}
+/* Actions always sit on the left, in one panel whose top never moves: the two tools, then Start over, then any extra.
+   There is no room beside the words on a phone, so there they always sit above. */
+@media(min-width:861px){#tools{position:fixed;left:20px;top:calc(50% - 92px);width:132px;flex-direction:column;gap:0;padding:4px;border-radius:26px;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.08),0 8px 28px rgba(0,0,0,.13)}
+#tools .glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+#tools .seg{flex-direction:column;padding:0 0 4px;margin-bottom:4px;border-radius:0;border-bottom:1px solid rgba(0,0,0,.1)}
+#tools button{text-align:left;padding:0 16px}#tools>button:hover{background:rgba(0,0,0,.06)}}
+@media(max-width:400px){.seg button{padding:0 11px}#tools button{padding:0 13px}}
+#icons{display:flex;gap:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.glass,.menu,#tools{background:#fff}}

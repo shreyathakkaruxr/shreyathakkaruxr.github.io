@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S3XZXL7JWM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S3XZXL7JWM');
+  </script>
+<meta charset="utf-8">
+<title>FUTURE.md | Shreya Thakkar</title>
+<meta name="description" content="A sentence about the future that you can smear, comb, cut, tug and unravel, in clay, hair, cloth and thread.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shreya Thakkar">
+<meta property="og:title" content="FUTURE.md | Shreya Thakkar">
+<meta property="og:description" content="A sentence about the future that you can smear, comb, cut, tug and unravel, in clay, hair, cloth and thread.">
+<meta property="og:url" content="https://shreyathakkaruxr.github.io/future.html">
+<meta property="og:image" content="https://shreyathakkaruxr.github.io/images/play-future.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="future/style.css">
+</head>
+<body data-s="wet">
+<h1 class="sr">I'm obsessed with the future — not as a trend cycle, but as a material. Language Is a Poor Heuristic for Intelligence (Karawynn Long, 2023).</h1>
+<main>
+<canvas id="view" aria-hidden="true"></canvas>
+<canvas id="c-wet" aria-label="The sentence in wet clay letters. Drag to smear it or make it drip."></canvas>
+<canvas id="c-hair" aria-label="The sentence grown as hair. Drag to comb it or cut it."></canvas>
+<canvas id="c-cloth" aria-label="The sentence printed on a hanging cloth. Drag to tug it or cut it."></canvas>
+<canvas id="c-weave" aria-label="The sentence woven from crossing threads. Drag to pull a thread out or weave a new one in."></canvas>
+<canvas id="notes" aria-hidden="true"></canvas>
+</main>
+<header id="bar">
+<a id="back" class="glass" href="play.html"><svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 1.5 1.8 7l5.4 5.5"/></svg>Play</a>
+<div id="kinds" class="seg glass" role="group" aria-label="Material"><button id="t-wet"><span>Wet</span></button><button id="t-hair"><span>Hair</span></button><button id="t-cloth"><span>Cloth</span></button><button id="t-weave"><span>Weave</span></button></div>
+<div id="right"><div id="tools" role="group" aria-label="Actions"></div>
+<div id="icons"><button id="colours" class="glass round" aria-label="Colours" aria-haspopup="menu" aria-expanded="false"><span id="swatch"></span></button>
+<button id="info" class="glass round" aria-label="About" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="8.6"/><path d="M11 10.2v4.9"/><path d="M11 7v.05" stroke-width="2.3"/></svg></button></div></div>
+</header>
+<div id="pals" class="menu glass" role="menu" aria-label="Colours" hidden></div>
+<section id="about" class="menu glass" aria-label="About" hidden><h3>FUTURE.md</h3><p id="how"></p><p id="credit">The second line is the title of <a href="https://karawynn.substack.com/p/language-is-a-poor-heuristic-for">an essay by Karawynn Long</a>, 2023.</p></section>
+<p id="say" class="glass"></p>
+<script src="future/glyphs.js"></script>
+<script src="future/common.js"></script>
+<script src="future/light.js"></script>
+<script src="future/wet.js"></script>
+<script src="future/hair.js"></script>
+<script src="future/cloth.js"></script>
+<script src="future/weave.js"></script>
+<script src="future/tool.js"></script>
+<script src="future/main.js"></script>
+</body></html>

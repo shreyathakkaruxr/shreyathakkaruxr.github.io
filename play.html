@@ -376,13 +376,13 @@ footer .bowl:hover{color:var(--on)}
   header,section#work,section#indep{grid-column:3/-1}
   section#work::before{left:calc((100% + 16px)/-5)}
   .duo{grid-template-columns:repeat(10,minmax(0,1fr));gap:32px 16px}
-  #laundry,#pottery{grid-column:1/span 6}#cleaning{grid-column:7/span 4}
+  #laundry,#pottery{grid-column:1/span 6}#cleaning,#future{grid-column:7/span 4}
   #aiuxr,#learning{grid-column:1/span 4}#impact,#trust{grid-column:5/span 6}
   .duo img{height:208px}
 }
 @media(min-width:1200px){.duo img{height:240px}}
 @media(min-width:720px) and (max-width:999px){header{min-height:347px;align-items:flex-start}}
-@media(min-width:720px) and (max-width:999px){#pottery{grid-column:span 7}}
+@media(min-width:720px) and (max-width:999px){#pottery{grid-column:span 7}#future{grid-column:span 5}}
 
 
 
@@ -417,13 +417,19 @@ nav>a,nav .links a,nav .links a.on{font-size:15px!important}
     <p class="lede l2">Things I make for fun.</p></div>
   </header>
 
-  <section id="work" aria-label="Pottery studio">
+  <section id="work" aria-label="Projects">
     <div class="duo">
       <a class="story" id="pottery" href="studio.html">
         <img src="images/play-pottery.jpg?v=2" width="990" height="606" alt="A clay bowl on a potter’s wheel with a green tray in a sunlit room">
         <div class="tx">
           <h3>Pottery studio <span class="kd">3D clay and glazing, 2026</span></h3>
           <span class="meta">Inspired by “Morning at the wheel” by @grace</span>
+        </div>
+      </a>
+      <a class="story" id="future" href="future.html#hair-bloom">
+        <img src="images/play-future.jpg" width="990" height="606" alt="The words “I’m obsessed with the future” grown in dark hair, with cut strands falling to the floor">
+        <div class="tx">
+          <h3>FUTURE.md <span class="kd">Words you can smear, comb, cut and unravel, 2027</span></h3>
         </div>
       </a>
     </div>
